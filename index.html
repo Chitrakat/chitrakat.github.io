@@ -81,7 +81,7 @@
     <div id="page1">
       <main class="content"><p></p></main>
       <div id="page1-tools" aria-label="Page 1 tools">
-        <button id="drag-toggle-btn" class="arrow-btn page1-tool-btn" type="button" aria-label="Toggle mouse-move trail" aria-pressed="false">
+        <button id="drag-toggle-btn" class="arrow-btn page1-tool-btn" type="button" aria-label="Toggle mouse trails and drawing mode" aria-pressed="false">
           1.
           <span class="drag-tooltip" role="tooltip">(1)</span>
         </button>
@@ -304,6 +304,7 @@
 
       dragToggleBtn.addEventListener("click", () => {
         window.mouseMovedEnabled = !window.mouseMovedEnabled;
+        window.mouseDraggedEnabled = window.mouseMovedEnabled;
         dragToggleBtn.setAttribute("aria-pressed", String(window.mouseMovedEnabled));
       });
 

@@ -19,9 +19,6 @@ const WORD_LIFETIME = 8000;
 const WORD_BLACK_MS = 4000;
 const MOUSE_TRAIL_INTERVAL = 200;
 const TARGET_FRAME_MS = 1000 / 30;
-const FIRST_REWIND_DELAY = [3000, 5000];
-const FORWARD_DURATION = [6000, 10000];
-const REWIND_DURATION = [1200, 2400];
 const REWIND_SPEED = -3;
 
 let libs = ['https://unpkg.com/hydra-synth', 'includes/libs/hydra-synth.js', 'https://cdn.jsdelivr.net/gh/ffd8/hy5@main/hy5.js', 'includes/libs/hy5.js']
@@ -31,7 +28,8 @@ H.pixelDensity(DISPLAY_HYDRA_DENSITY)
 let random1, random2, random3;
 let mouseBoo = false;
 let lastMouseTrailAt = 0;
-window.mouseDraggedEnabled = true;
+let mouseRewindActive = false;
+window.mouseDraggedEnabled = false;
 window.mouseMovedEnabled = false;
 
 let maxCircle, minCircle;
@@ -44,8 +42,6 @@ let value = 100;
 let n1;
 let artFrame = 0;
 let artPlaybackSpeed = 1;
-let playbackMode = 'forward';
-let nextPlaybackChangeAt = 0;
 let sceneColorA = 50;
 let sceneColorB = 0;
 let scenePulse = 0;
@@ -98,37 +94,17 @@ function randomizeScene() {
     background(255);
 }
 
-function randomDuration(range) {
-    return random(range[0], range[1]);
-}
-
 function resetArtPlayback() {
     artFrame = 0;
     artPlaybackSpeed = 1;
-    playbackMode = 'forward';
-    nextPlaybackChangeAt = millis() + randomDuration(FIRST_REWIND_DELAY);
+    mouseRewindActive = false;
 }
 
 function updateArtPlayback() {
-    const now = millis();
-    if (now >= nextPlaybackChangeAt) {
-        if (playbackMode === 'forward') {
-            playbackMode = 'rewind';
-            nextPlaybackChangeAt = now + randomDuration(REWIND_DURATION);
-        } else {
-            playbackMode = 'forward';
-            nextPlaybackChangeAt = now + randomDuration(FORWARD_DURATION);
-        }
-    }
-
     const frameStep = constrain(deltaTime / TARGET_FRAME_MS, 0, 2.5);
-    const targetSpeed = playbackMode === 'rewind' ? REWIND_SPEED : 1;
+    const targetSpeed = mouseRewindActive ? REWIND_SPEED : 1;
     artPlaybackSpeed = lerp(artPlaybackSpeed, targetSpeed, constrain(frameStep * 0.12, 0, 0.3));
     artFrame = Math.max(0, artFrame + frameStep * artPlaybackSpeed);
-    if (artFrame === 0 && playbackMode === 'rewind') {
-        playbackMode = 'forward';
-        nextPlaybackChangeAt = now + randomDuration(FORWARD_DURATION);
-    }
 }
 
 function drawRewindFade() {
@@ -262,84 +238,94 @@ function draw() {
     drawSquares(artFrame);
 }
 
-// Decoy circles: each reacts to the mouse in its own unpredictable way
+class DecoyCircle {
+    constructor() {
+        this.baseX = random();
+        this.baseY = random();
+        this.mode = floor(random(5));
+        this.seed = random(1000);
+        this.orbitScale = random(0.08, 0.5);
+        this.dir = random() < 0.5 ? -1 : 1;
+        this.size = random(0.3, 1.4);
+        this.chaos = random(0.2, 0.7);
+    }
+
+    positionAt(t) {
+        const baseX = this.baseX * width;
+        const baseY = this.baseY * height;
+        const orbit = min(width, height) * this.orbitScale;
+        const wobbleX = (noise(this.seed + 100, t * 0.07) - 0.5) * 36 * this.chaos;
+        const wobbleY = (noise(this.seed + 200, t * 0.07) - 0.5) * 36 * this.chaos;
+        let x;
+        let y;
+
+        switch (this.mode) {
+            case 0:
+                x = width - mouseX;
+                y = height - mouseY;
+                break;
+            case 1:
+                x = mouseX + cos(t * 0.03 * this.dir + this.seed) * orbit;
+                y = mouseY + sin(t * 0.03 * this.dir + this.seed) * orbit;
+                break;
+            case 2:
+                x = noise(this.seed, t * 0.004) * width * 0.7 + mouseX * 0.3;
+                y = noise(this.seed + 50, t * 0.004) * height * 0.7 + mouseY * 0.3;
+                break;
+            case 3:
+                x = mouseY / height * width;
+                y = mouseX / width * height;
+                break;
+            default: {
+                const driftX = baseX + (noise(this.seed, t * 0.02) - 0.5) * orbit;
+                const driftY = baseY + (noise(this.seed + 9, t * 0.02) - 0.5) * orbit;
+                const dx = driftX - mouseX;
+                const dy = driftY - mouseY;
+                const distance = max(1, dist(driftX, driftY, mouseX, mouseY));
+                const flee = min(120, 12000 / distance);
+                x = driftX + dx / distance * flee;
+                y = driftY + dy / distance * flee;
+            }
+        }
+
+        return {
+            x: constrain(x + wobbleX, 0, width),
+            y: constrain(y + wobbleY, 0, height)
+        };
+    }
+
+    display(index, g, r, b, t) {
+        const position = this.positionAt(t);
+        const colorShift = noise(this.seed + 300, t * 0.02) * 30;
+        fill(
+            (index % 2 ? g : b) + colorShift,
+            index % 3 ? r : g,
+            index % 2 ? b : r,
+            30
+        );
+        circle(
+            position.x,
+            position.y,
+            mouseCircleSize * this.size * (0.6 + noise(this.seed, t * 0.02))
+        );
+    }
+}
+
+// Decoy circles react to the mouse without retaining physics state.
 let decoys = null;
 
 function makeDecoys() {
     decoys = [];
     for (let i = 0; i < DECOY_COUNT; i++) {
-        decoys.push({
-            x: random(width), y: random(height),
-            mode: floor(random(5)),
-            lag: random(0.02, 0.12),
-            seed: random(1000),
-            orbit: random(80, min(width, height) / 2),
-            dir: random() < 0.5 ? -1 : 1,
-            size: random(0.3, 1.4),
-            chaos: random(0.2, 0.7),
-            vx: random(-3, 3),
-            vy: random(-3, 3)
-        });
+        decoys.push(new DecoyCircle());
     }
 }
 
 function drawDecoyCircles(g, r, b) {
     if (!decoys) makeDecoys();
     const t = artFrame;
-    const mouseDX = mouseX - pmouseX;
-    const mouseDY = mouseY - pmouseY;
-    const speed = dist(mouseX, mouseY, pmouseX, pmouseY);
     for (let i = 0; i < decoys.length; i++) {
-        const d = decoys[i];
-        let tx, ty;
-        switch (d.mode) {
-            case 0: // mirrored through the center
-                tx = width - mouseX; ty = height - mouseY; break;
-            case 1: // orbits the cursor, radius pulses with speed
-                tx = mouseX + cos(t * 0.03 * d.dir + d.seed) * (d.orbit + speed * 3);
-                ty = mouseY + sin(t * 0.03 * d.dir + d.seed) * (d.orbit + speed * 3);
-                break;
-            case 2: // drawn to a drifting point, mouse only nudges it
-                tx = noise(d.seed, t * 0.004) * width * 0.7 + mouseX * 0.3;
-                ty = noise(d.seed + 50, t * 0.004) * height * 0.7 + mouseY * 0.3;
-                break;
-            case 3: // swapped axes
-                tx = mouseY / height * width; ty = mouseX / width * height; break;
-            default: // flees the cursor, then wanders
-                tx = d.x + (d.x - mouseX) * 0.05 + (noise(d.seed, t * 0.02) - 0.5) * 60;
-                ty = d.y + (d.y - mouseY) * 0.05 + (noise(d.seed + 9, t * 0.02) - 0.5) * 60;
-        }
-
-        const wobbleX = (noise(d.seed + 100, t * 0.07) - 0.5) * 18 * d.chaos;
-        const wobbleY = (noise(d.seed + 200, t * 0.07) - 0.5) * 18 * d.chaos;
-        const pull = d.lag * (0.35 + noise(d.seed, t * 0.04));
-        d.vx = d.vx * 0.78 + (tx - d.x) * pull + wobbleX;
-        d.vy = d.vy * 0.78 + (ty - d.y) * pull + wobbleY;
-
-        if (speed > 8 && random() < 0.12) {
-            d.vx += mouseDX * random(0.4, 1.2);
-            d.vy += mouseDY * random(0.4, 1.2);
-        }
-        if (random() < 0.025) {
-            d.vx += random(-12, 12) * d.chaos;
-            d.vy += random(-12, 12) * d.chaos;
-        }
-        if (random() < 0.008) d.mode = floor(random(5));
-
-        d.x += d.vx;
-        d.y += d.vy;
-        if (d.x < 0 || d.x > width) {
-            d.x = constrain(d.x, 0, width);
-            d.vx *= -0.8;
-        }
-        if (d.y < 0 || d.y > height) {
-            d.y = constrain(d.y, 0, height);
-            d.vy *= -0.8;
-        }
-
-        const colorShift = noise(d.seed + 300, t * 0.02) * 30;
-        fill((i % 2 ? g : b) + colorShift, (i % 3 ? r : g), (i % 2 ? b : r), 30);
-        circle(d.x, d.y, mouseCircleSize * d.size * (0.6 + noise(d.seed, t * 0.02)));
+        decoys[i].display(i, g, r, b, t);
     }
 }
 
@@ -387,16 +373,33 @@ function updateWordSchedule(objs) {
         const hero = document.getElementById('page1');
         const startedInHero = hero && hero.contains(e.target);
         const startedOnDragToggle = e.target instanceof Element && e.target.closest('#drag-toggle-btn');
+        const startedOnInteractiveControl = e.target instanceof Element &&
+            e.target.closest('button, a, input, select, textarea');
         if (startedInHero || startedOnDragToggle) {
             dragging = true;
             document.body.style.userSelect = 'none';
             document.body.style.webkitUserSelect = 'none';
         }
+        if (
+            startedInHero &&
+            !startedOnInteractiveControl &&
+            !IS_MOBILE &&
+            !window.mouseDraggedEnabled &&
+            e.button === 0
+        ) {
+            mouseRewindActive = true;
+        }
     });
     document.addEventListener('mouseup', () => {
         dragging = false;
+        mouseRewindActive = false;
         document.body.style.userSelect = '';
         document.body.style.webkitUserSelect = '';
+    });
+    document.addEventListener('mousemove', (e) => {
+        if (!dragging || !window.mouseDraggedEnabled || IS_MOBILE) return;
+        const hero = document.getElementById('page1');
+        if (hero && hero.contains(e.target)) drawMouseTrail();
     });
     document.addEventListener('selectstart', (e) => {
         if (dragging) e.preventDefault();
@@ -443,10 +446,18 @@ function mouseMoved() {
     drawMouseTrail();
 }
 
+function mouseReleased() {
+    mouseRewindActive = false;
+}
+
 function mouseDragged() {
-    if (IS_MOBILE) return;
+    if (IS_MOBILE || mouseRewindActive || !window.mouseDraggedEnabled) return;
     drawMouseTrail();
 }
+
+window.addEventListener('blur', () => {
+    mouseRewindActive = false;
+});
 
 class movingObject{
     constructor(xNoiseSeed, yNoiseSeed, size, label) {
