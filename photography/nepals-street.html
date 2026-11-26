@@ -19,7 +19,7 @@
       <h1 class="photo-project-title">Nepal's Streets</h1>
       <p class="photo-project-desc">Photographs taken during my visits home. This ongoing project captures the dichotomy of age seen in the streets of Kathmandu.</p>
 
-      <div class="photo-grid" id="photo-grid"></div>
+      <div class="photo-grid" id="photo-grid" data-photo-project="nepals-street"></div>
     </main>
   </div>
 
@@ -34,28 +34,6 @@
   <script src="../assets/js/header-dropdown.js"></script>
   <script src="../assets/js/photo-sidebar.js"></script>
   <script src="../assets/js/photography-grid.js"></script>
-  <script>
-    (function () {
-      var folder = '../assets/img/photography/nepals-street/';
-      var images = [
-        'sammy-073.jpg', 'sammy-122.jpg', 'sammy-123.jpg', 'sammy-124.jpg',
-        'sammy-126.jpg', 'sammy-127.jpg', 'sammy-136.jpg', 'sammy-137.jpg',
-        'sammy-139.jpg', 'sammy-155.jpg', 'sammy-156.jpg', 'sammy-160.jpg',
-        'sammy-164.jpg',
-        'sammy-351.jpg'
-      ];
-
-      var grid = document.getElementById('photo-grid');
-      images.forEach(function (name) {
-        var img = document.createElement('img');
-        img.src = folder + name;
-        img.alt = "Nepal's Streets — " + name;
-        img.className = 'photo-grid-img';
-        img.loading = 'lazy';
-        grid.appendChild(img);
-      });
-    }());
-  </script>
 </body>
 </html>
 

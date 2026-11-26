@@ -1,4 +1,4 @@
-/* Photography grid lightbox — shared across all project pages */
+/* Photography grid manifest loader and lightbox — shared across all project pages */
 (function () {
   'use strict';
 
@@ -9,6 +9,88 @@
 
   function getLightbox() { return document.getElementById('photo-lightbox'); }
   function getLightboxImg() { return document.getElementById('photo-lightbox-img'); }
+
+  function getSiteRoot() {
+    return (document.body && document.body.dataset.siteRoot) || '.';
+  }
+
+  function encodePath(path) {
+    return path.split('/').map(function (part) {
+      return encodeURIComponent(part);
+    }).join('/');
+  }
+
+  function getProjectTitle() {
+    var title = document.querySelector('.photo-project-title');
+    return title ? title.textContent.trim() : 'Photography';
+  }
+
+  function showLoadError(grid, error) {
+    var message = document.createElement('p');
+    message.className = 'photo-grid-error';
+    message.textContent = 'Unable to load photography images. Run the photo manifest script, then reload the page.';
+    grid.replaceChildren(message);
+    console.error('Photography grid failed to load.', error);
+  }
+
+  async function loadManifestImages() {
+    var grid = document.getElementById('photo-grid');
+    if (!grid || !grid.dataset.photoProject) {
+      return;
+    }
+
+    var projectName = grid.dataset.photoProject;
+    var root = getSiteRoot();
+    grid.setAttribute('aria-busy', 'true');
+
+    try {
+      var response = await fetch(
+        root + '/assets/data/photography-images.json',
+        { cache: 'no-cache' }
+      );
+      if (!response.ok) {
+        throw new Error('Manifest request returned ' + response.status);
+      }
+
+      var manifest = await response.json();
+      var project = manifest.projects && manifest.projects[projectName];
+      if (!Array.isArray(project)) {
+        throw new Error('Project "' + projectName + '" is missing from the photography manifest.');
+      }
+
+      var fragment = document.createDocumentFragment();
+      project.forEach(function (image) {
+        var columns = Number(image.columns);
+        var img = document.createElement('img');
+        img.src = root + '/' + encodePath(image.src);
+        img.alt = getProjectTitle() + ' — ' + image.alt;
+        img.className = 'photo-grid-img';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+
+        if (columns === 3) {
+          img.classList.add('photo-grid-img--full');
+        } else if (columns === 2) {
+          img.classList.add('photo-grid-img--large');
+        }
+
+        fragment.appendChild(img);
+      });
+
+      grid.replaceChildren(fragment);
+
+      if (project.length === 0) {
+        var empty = document.createElement('p');
+        empty.className = 'photo-grid-empty';
+        empty.textContent = 'No images added yet.';
+        grid.appendChild(empty);
+      }
+    } catch (error) {
+      showLoadError(grid, error);
+    } finally {
+      grid.removeAttribute('aria-busy');
+    }
+  }
 
   function openLightbox(index) {
     currentIndex = index;
@@ -68,8 +150,9 @@
     document.body.appendChild(scrollTopButton);
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  document.addEventListener('DOMContentLoaded', async function () {
     ensureScrollTopButton();
+    await loadManifestImages();
 
     /* Collect all grid images after page scripts have rendered them */
     setTimeout(function () {
@@ -100,6 +183,6 @@
         if (e.key === 'ArrowLeft')   navLightbox(-1);
         if (e.key === 'ArrowRight')  navLightbox(1);
       });
-    }, 50);
+    }, 0);
   });
 }());

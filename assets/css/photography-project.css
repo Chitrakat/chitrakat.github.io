@@ -116,10 +116,28 @@ body.photo-project-page .photo-grid-img {
   cursor: zoom-in;
 }
 
+body.photo-project-page .photo-grid-img--large {
+  grid-column: span 2;
+}
+
+body.photo-project-page .photo-grid-img--full {
+  grid-column: 1 / -1;
+}
+
 body.photo-project-page .photo-grid-empty {
   color: #aaaaaa;
   font-size: 0.88rem;
   padding: 48px 0;
+}
+
+body.photo-project-page .photo-grid-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #ff004c;
+  color: #9b0030;
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
 body.photo-project-page .photo-grid--horizontal {
@@ -238,6 +256,11 @@ body.photo-project-page .photo-grid--horizontal .photo-grid-img {
 
   body.photo-project-page .photo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.photo-project-page .photo-grid-img--large,
+  body.photo-project-page .photo-grid-img--full {
+    grid-column: 1 / -1;
   }
 }
 

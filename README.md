@@ -49,3 +49,24 @@ Generative Designs
 Hierarchy
 Keep publication and most photography cards as static images.
 On each project page, keep the full interactive work as the main experience. Card should tease, not replace interaction.
+
+## Updating photography images
+
+Add, remove, or rename images inside an existing project folder under
+`assets/img/photography/`, then regenerate the shared image manifest:
+
+```bash
+python3 scripts/build_photography_manifest.py
+```
+
+Images are sorted naturally by filename. A filename ending in `-large` or
+`_large` occupies two grid columns, while a filename ending in `-full` or
+`_full` occupies all three columns. The marker goes before the extension, for
+example `river-005-large.jpg` or `mountain-012-full.png`. Commit the updated
+`assets/data/photography-images.json` together with the image changes.
+
+To verify that the manifest is current without changing it:
+
+```bash
+python3 scripts/build_photography_manifest.py --check
+```
