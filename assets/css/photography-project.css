@@ -83,27 +83,26 @@ body.photo-project-page {
 
 .photo-project-title {
   margin: 0 0 10px;
-  font-size: 4rem;
-  font-weight: 200;
-  line-height: 1.1;
+  font-size: clamp(3rem, 6vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1;
   color: #111111;
+  overflow-wrap: break-word;
 }
 
 .photo-project-desc {
   margin: 0 0 28px;
-  max-width: 77vw;
-  text-align: justify-all;
-  /* max-width: 560px; */
-  font-size: 1rem;
-  line-height: 1.6;
+  max-width: 70ch;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1.5;
   color: #333333;
 }
 
 /* ── Image grid (simple grid) ───────────────────────── */
 body.photo-project-page .photo-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 0.8vw, 14px);
   align-items: start;
   max-width: none;
 }
@@ -115,10 +114,6 @@ body.photo-project-page .photo-grid-img {
   /* rotate: 34; */
   margin: 0;
   cursor: zoom-in;
-}
-
-body.photo-project-page .photo-grid-img:hover {
-  opacity: 0.88;
 }
 
 body.photo-project-page .photo-grid-empty {
@@ -236,15 +231,13 @@ body.photo-project-page .photo-grid--horizontal .photo-grid-img {
 }
 
 /* ── Responsive ──────────────────────────────────────── */
-@media (max-width: 1200px) {
-  body.photo-project-page .photo-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 900px) {
   .photo-project-layout {
     grid-template-columns: 180px 1fr;
+  }
+
+  body.photo-project-page .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
