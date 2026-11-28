@@ -19,7 +19,7 @@
       <h1 class="photo-project-title">Swayambhu</h1>
       <p class="photo-project-desc">Photography from the sacred Buddhist temple of Swayambhunath.</p>
 
-      <div class="photo-grid" id="photo-grid"></div>
+      <div class="photo-grid" id="photo-grid" data-photo-project="swoyambhu"></div>
     </main>
   </div>
 
@@ -34,26 +34,6 @@
   <script src="../assets/js/header-dropdown.js"></script>
   <script src="../assets/js/photo-sidebar.js"></script>
   <script src="../assets/js/photography-grid.js"></script>
-  <script>
-    (function () {
-      var folder = '../assets/img/photography/swoyambhu/';
-      var images = [
-        'sammy-112.jpg', 'sammy-114.jpg', 'sammy-189.jpg', 'sammy-192.jpg', 'sammy-193.jpg',
-        'sammy-194.jpg', 'sammy-197.jpg', 'sammy-198.jpg', 'sammy-335.jpg', 'sammy-350.jpg',
-        'sammy-352.jpg', 'sammy-353.jpg', 'sammy-354.jpg', 'sammy-359.jpg', 'sammy-361.jpg'
-      ];
-
-      var grid = document.getElementById('photo-grid');
-      images.forEach(function (name) {
-        var img = document.createElement('img');
-        img.src = folder + name;
-        img.alt = 'Swayambhu — ' + name;
-        img.className = 'photo-grid-img';
-        img.loading = 'lazy';
-        grid.appendChild(img);
-      });
-    }());
-  </script>
 </body>
 </html>
 

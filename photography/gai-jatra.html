@@ -19,7 +19,7 @@
       <h1 class="photo-project-title">Gai Jatra</h1>
       <p class="photo-project-desc">Gai Jatra is a festival celebrated by the Newari people of Kathmandu Valley in honour of their deceased relatives. in this festival, children who don't fully understand the concept of death, are made to dress up in religious drags and mourn while they recieve offerings.</p>
 
-      <div class="photo-grid" id="photo-grid"></div>
+      <div class="photo-grid" id="photo-grid" data-photo-project="gai-jatra"></div>
     </main>
   </div>
 
@@ -34,23 +34,6 @@
   <script src="../assets/js/header-dropdown.js"></script>
   <script src="../assets/js/photo-sidebar.js"></script>
   <script src="../assets/js/photography-grid.js"></script>
-  <script>
-    (function () {
-      var folder = '../assets/img/photography/gai-jatra/';
-      var images = [];
-      for (var i = 33; i <= 64; i++) images.push('gai-jatra-' + i + '.jpg');
-
-      var grid = document.getElementById('photo-grid');
-      images.forEach(function (name) {
-        var img = document.createElement('img');
-        img.src = folder + name;
-        img.alt = 'Gai Jatra — ' + name;
-        img.className = 'photo-grid-img';
-        img.loading = 'lazy';
-        grid.appendChild(img);
-      });
-    }());
-  </script>
 </body>
 </html>
 
