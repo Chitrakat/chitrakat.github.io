@@ -226,6 +226,7 @@ body.landing-page .project-thumb {
   border: 0;
   outline: 0;
   box-shadow: none;
+  contain: layout paint;
 }
 
 body.landing-page .project-thumb img {
@@ -235,6 +236,7 @@ body.landing-page .project-thumb img {
   display: block;
   filter: blur(0);
   transform: scale(1.001);
+  backface-visibility: hidden;
   transition: filter 220ms ease, transform 220ms ease;
   border: 0;
   outline: 0;
