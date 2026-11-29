@@ -83,26 +83,26 @@
     ],
     "america": [
       {
-        "src": "assets/img/photography/america/ununited-04.jpg",
-        "filename": "ununited-04.jpg",
+        "src": "assets/img/photography/america/ununited-04-large.jpg",
+        "filename": "ununited-04-large.jpg",
         "alt": "ununited 04",
         "columns": 2
       },
       {
-        "src": "assets/img/photography/america/ununited-06.jpg",
-        "filename": "ununited-06.jpg",
+        "src": "assets/img/photography/america/ununited-06-full.jpg",
+        "filename": "ununited-06-full.jpg",
         "alt": "ununited 06",
         "columns": 3
       },
       {
-        "src": "assets/img/photography/america/ununited-07.jpg",
-        "filename": "ununited-07.jpg",
+        "src": "assets/img/photography/america/ununited-07-large.jpg",
+        "filename": "ununited-07-large.jpg",
         "alt": "ununited 07",
         "columns": 2
       },
       {
-        "src": "assets/img/photography/america/ununited-08.jpg",
-        "filename": "ununited-08.jpg",
+        "src": "assets/img/photography/america/ununited-08-full.jpg",
+        "filename": "ununited-08-full.jpg",
         "alt": "ununited 08",
         "columns": 3
       },
@@ -113,8 +113,8 @@
         "columns": 1
       },
       {
-        "src": "assets/img/photography/america/ununited-15.jpg",
-        "filename": "ununited-15.jpg",
+        "src": "assets/img/photography/america/ununited-15-large.jpg",
+        "filename": "ununited-15-large.jpg",
         "alt": "ununited 15",
         "columns": 2
       },
@@ -125,8 +125,8 @@
         "columns": 1
       },
       {
-        "src": "assets/img/photography/america/ununited-19.jpg",
-        "filename": "ununited-19.jpg",
+        "src": "assets/img/photography/america/ununited-19-large.jpg",
+        "filename": "ununited-19-large.jpg",
         "alt": "ununited 19",
         "columns": 2
       },
@@ -137,8 +137,8 @@
         "columns": 1
       },
       {
-        "src": "assets/img/photography/america/ununited-22.jpg",
-        "filename": "ununited-22.jpg",
+        "src": "assets/img/photography/america/ununited-22-full.jpg",
+        "filename": "ununited-22-full.jpg",
         "alt": "ununited 22",
         "columns": 3
       },
@@ -149,14 +149,14 @@
         "columns": 1
       },
       {
-        "src": "assets/img/photography/america/ununited-24.jpg",
-        "filename": "ununited-24.jpg",
+        "src": "assets/img/photography/america/ununited-24-large.jpg",
+        "filename": "ununited-24-large.jpg",
         "alt": "ununited 24",
         "columns": 2
       },
       {
-        "src": "assets/img/photography/america/ununited-27.jpg",
-        "filename": "ununited-27.jpg",
+        "src": "assets/img/photography/america/ununited-27-full.jpg",
+        "filename": "ununited-27-full.jpg",
         "alt": "ununited 27",
         "columns": 3
       },
@@ -167,8 +167,8 @@
         "columns": 1
       },
       {
-        "src": "assets/img/photography/america/ununited-29.jpg",
-        "filename": "ununited-29.jpg",
+        "src": "assets/img/photography/america/ununited-29-large.jpg",
+        "filename": "ununited-29-large.jpg",
         "alt": "ununited 29",
         "columns": 2
       },
@@ -179,14 +179,14 @@
         "columns": 1
       },
       {
-        "src": "assets/img/photography/america/ununited-31.jpg",
-        "filename": "ununited-31.jpg",
+        "src": "assets/img/photography/america/ununited-31-large.jpg",
+        "filename": "ununited-31-large.jpg",
         "alt": "ununited 31",
         "columns": 2
       },
       {
-        "src": "assets/img/photography/america/ununited-32.jpg",
-        "filename": "ununited-32.jpg",
+        "src": "assets/img/photography/america/ununited-32-large.jpg",
+        "filename": "ununited-32-large.jpg",
         "alt": "ununited 32",
         "columns": 2
       },
@@ -203,8 +203,8 @@
         "columns": 1
       },
       {
-        "src": "assets/img/photography/america/ununited-41.jpg",
-        "filename": "ununited-41.jpg",
+        "src": "assets/img/photography/america/ununited-41-large.jpg",
+        "filename": "ununited-41-large.jpg",
         "alt": "ununited 41",
         "columns": 2
       },
@@ -215,14 +215,14 @@
         "columns": 1
       },
       {
-        "src": "assets/img/photography/america/ununited-44.jpg",
-        "filename": "ununited-44.jpg",
+        "src": "assets/img/photography/america/ununited-44-full.jpg",
+        "filename": "ununited-44-full.jpg",
         "alt": "ununited 44",
         "columns": 3
       },
       {
-        "src": "assets/img/photography/america/ununited-45.jpg",
-        "filename": "ununited-45.jpg",
+        "src": "assets/img/photography/america/ununited-45-large.jpg",
+        "filename": "ununited-45-large.jpg",
         "alt": "ununited 45",
         "columns": 2
       },
@@ -263,8 +263,8 @@
         "columns": 1
       },
       {
-        "src": "assets/img/photography/america/ununited-63.jpg",
-        "filename": "ununited-63.jpg",
+        "src": "assets/img/photography/america/ununited-63-full.jpg",
+        "filename": "ununited-63-full.jpg",
         "alt": "ununited 63",
         "columns": 3
       }
