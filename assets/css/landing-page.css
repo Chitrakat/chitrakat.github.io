@@ -107,7 +107,7 @@ body.landing-page #fixed-left a {
 
 body.landing-page #fixed-left .fl-top .label {
   margin: 0;
-  font-size: 1rem;
+  font-size: clamp(1.08rem, 1.2vw, 1.2rem);
   line-height: 1.2;
   font-weight: 800;
   letter-spacing: 0.01em;
@@ -120,7 +120,7 @@ body.landing-page #fixed-left .footer-right {
 
 body.landing-page #fixed-left .footer-right p {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: clamp(1.08rem, 1.25vw, 1.2rem);
   line-height: 1.35;
   color: #111;
 }
@@ -151,7 +151,7 @@ body.landing-page #fixed-left .fl-bottom-nav {
 body.landing-page #fixed-left .fl-bottom-nav a {
   color: #111;
   text-decoration: none;
-  font-size: 1.05rem;
+  font-size: clamp(1.08rem, 1.35vw, 1.25rem);
   line-height: 1.35;
 }
 

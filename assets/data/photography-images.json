@@ -6,79 +6,92 @@
         "src": "assets/img/photography/abstractions/abstractions (1).jpg",
         "filename": "abstractions (1).jpg",
         "alt": "abstractions (1)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (2).jpg",
         "filename": "abstractions (2).jpg",
         "alt": "abstractions (2)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (3).jpg",
         "filename": "abstractions (3).jpg",
         "alt": "abstractions (3)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (4).jpg",
         "filename": "abstractions (4).jpg",
         "alt": "abstractions (4)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (5).jpg",
         "filename": "abstractions (5).jpg",
         "alt": "abstractions (5)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (6).jpg",
         "filename": "abstractions (6).jpg",
         "alt": "abstractions (6)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (7).jpg",
         "filename": "abstractions (7).jpg",
         "alt": "abstractions (7)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (8).jpg",
         "filename": "abstractions (8).jpg",
         "alt": "abstractions (8)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (9).jpg",
         "filename": "abstractions (9).jpg",
         "alt": "abstractions (9)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (10).jpg",
         "filename": "abstractions (10).jpg",
         "alt": "abstractions (10)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (11).jpg",
         "filename": "abstractions (11).jpg",
         "alt": "abstractions (11)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (12).jpg",
         "filename": "abstractions (12).jpg",
         "alt": "abstractions (12)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/abstractions/abstractions (13).jpg",
         "filename": "abstractions (13).jpg",
         "alt": "abstractions (13)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       }
     ],
     "america": [
@@ -86,187 +99,218 @@
         "src": "assets/img/photography/america/ununited-04.jpg",
         "filename": "ununited-04.jpg",
         "alt": "ununited 04",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-06.jpg",
         "filename": "ununited-06.jpg",
         "alt": "ununited 06",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-07.jpg",
         "filename": "ununited-07.jpg",
         "alt": "ununited 07",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-08.jpg",
         "filename": "ununited-08.jpg",
         "alt": "ununited 08",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-13.jpg",
         "filename": "ununited-13.jpg",
         "alt": "ununited 13",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-15.jpg",
         "filename": "ununited-15.jpg",
         "alt": "ununited 15",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-16.jpg",
         "filename": "ununited-16.jpg",
         "alt": "ununited 16",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-19.jpg",
         "filename": "ununited-19.jpg",
         "alt": "ununited 19",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-20.jpg",
         "filename": "ununited-20.jpg",
         "alt": "ununited 20",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-22.jpg",
         "filename": "ununited-22.jpg",
         "alt": "ununited 22",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-23.jpg",
         "filename": "ununited-23.jpg",
         "alt": "ununited 23",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-24.jpg",
         "filename": "ununited-24.jpg",
         "alt": "ununited 24",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-27.jpg",
         "filename": "ununited-27.jpg",
         "alt": "ununited 27",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-28.jpg",
         "filename": "ununited-28.jpg",
         "alt": "ununited 28",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-29.jpg",
         "filename": "ununited-29.jpg",
         "alt": "ununited 29",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-30.jpg",
         "filename": "ununited-30.jpg",
         "alt": "ununited 30",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-31.jpg",
         "filename": "ununited-31.jpg",
         "alt": "ununited 31",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-32.jpg",
         "filename": "ununited-32.jpg",
         "alt": "ununited 32",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-36.jpg",
         "filename": "ununited-36.jpg",
         "alt": "ununited 36",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-40.jpg",
         "filename": "ununited-40.jpg",
         "alt": "ununited 40",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-41.jpg",
         "filename": "ununited-41.jpg",
         "alt": "ununited 41",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-43.jpg",
         "filename": "ununited-43.jpg",
         "alt": "ununited 43",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-44.jpg",
         "filename": "ununited-44.jpg",
         "alt": "ununited 44",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-45.jpg",
         "filename": "ununited-45.jpg",
         "alt": "ununited 45",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-46.jpg",
         "filename": "ununited-46.jpg",
         "alt": "ununited 46",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-48.jpg",
         "filename": "ununited-48.jpg",
         "alt": "ununited 48",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-54.jpg",
         "filename": "ununited-54.jpg",
         "alt": "ununited 54",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-55.jpg",
         "filename": "ununited-55.jpg",
         "alt": "ununited 55",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-58.jpg",
         "filename": "ununited-58.jpg",
         "alt": "ununited 58",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-60.jpg",
         "filename": "ununited-60.jpg",
         "alt": "ununited 60",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/america/ununited-63.jpg",
         "filename": "ununited-63.jpg",
         "alt": "ununited 63",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       }
     ],
     "dream-seq": [
@@ -274,37 +318,43 @@
         "src": "assets/img/photography/dream-seq/01.JPG",
         "filename": "01.JPG",
         "alt": "01",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/dream-seq/02.JPG",
         "filename": "02.JPG",
         "alt": "02",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/dream-seq/03.JPG",
         "filename": "03.JPG",
         "alt": "03",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/dream-seq/05.JPG",
         "filename": "05.JPG",
         "alt": "05",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/dream-seq/06.JPG",
         "filename": "06.JPG",
         "alt": "06",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/dream-seq/07.JPG",
         "filename": "07.JPG",
         "alt": "07",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       }
     ],
     "gai-jatra": [
@@ -312,193 +362,225 @@
         "src": "assets/img/photography/gai-jatra/gai-jatra-33.jpg",
         "filename": "gai-jatra-33.jpg",
         "alt": "gai jatra 33",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-34.jpg",
         "filename": "gai-jatra-34.jpg",
         "alt": "gai jatra 34",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-35.jpg",
         "filename": "gai-jatra-35.jpg",
         "alt": "gai jatra 35",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-36.jpg",
         "filename": "gai-jatra-36.jpg",
         "alt": "gai jatra 36",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-37.jpg",
         "filename": "gai-jatra-37.jpg",
         "alt": "gai jatra 37",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-38.jpg",
         "filename": "gai-jatra-38.jpg",
         "alt": "gai jatra 38",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-39.jpg",
         "filename": "gai-jatra-39.jpg",
         "alt": "gai jatra 39",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-40.jpg",
         "filename": "gai-jatra-40.jpg",
         "alt": "gai jatra 40",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-41.jpg",
         "filename": "gai-jatra-41.jpg",
         "alt": "gai jatra 41",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-42.jpg",
         "filename": "gai-jatra-42.jpg",
         "alt": "gai jatra 42",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-43.jpg",
         "filename": "gai-jatra-43.jpg",
         "alt": "gai jatra 43",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-44.jpg",
         "filename": "gai-jatra-44.jpg",
         "alt": "gai jatra 44",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-45.jpg",
         "filename": "gai-jatra-45.jpg",
         "alt": "gai jatra 45",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-46.jpg",
         "filename": "gai-jatra-46.jpg",
         "alt": "gai jatra 46",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-47.jpg",
         "filename": "gai-jatra-47.jpg",
         "alt": "gai jatra 47",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-48.jpg",
         "filename": "gai-jatra-48.jpg",
         "alt": "gai jatra 48",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-49.jpg",
         "filename": "gai-jatra-49.jpg",
         "alt": "gai jatra 49",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-50.jpg",
         "filename": "gai-jatra-50.jpg",
         "alt": "gai jatra 50",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-51.jpg",
         "filename": "gai-jatra-51.jpg",
         "alt": "gai jatra 51",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-52.jpg",
         "filename": "gai-jatra-52.jpg",
         "alt": "gai jatra 52",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-53.jpg",
         "filename": "gai-jatra-53.jpg",
         "alt": "gai jatra 53",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-54.jpg",
         "filename": "gai-jatra-54.jpg",
         "alt": "gai jatra 54",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-55.jpg",
         "filename": "gai-jatra-55.jpg",
         "alt": "gai jatra 55",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-56.jpg",
         "filename": "gai-jatra-56.jpg",
         "alt": "gai jatra 56",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-57.jpg",
         "filename": "gai-jatra-57.jpg",
         "alt": "gai jatra 57",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-58.jpg",
         "filename": "gai-jatra-58.jpg",
         "alt": "gai jatra 58",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-59.jpg",
         "filename": "gai-jatra-59.jpg",
         "alt": "gai jatra 59",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-60.jpg",
         "filename": "gai-jatra-60.jpg",
         "alt": "gai jatra 60",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-61.jpg",
         "filename": "gai-jatra-61.jpg",
         "alt": "gai jatra 61",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/gai-jatra/gai-jatra-62.jpg",
         "filename": "gai-jatra-62.jpg",
         "alt": "gai jatra 62",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
-        "src": "assets/img/photography/gai-jatra/gai-jatra-63.jpg",
-        "filename": "gai-jatra-63.jpg",
+        "src": "assets/img/photography/gai-jatra/gai-jatra-63-full.jpg",
+        "filename": "gai-jatra-63-full.jpg",
         "alt": "gai jatra 63",
-        "columns": 1
+        "columns": 3,
+        "size": "full"
       },
       {
-        "src": "assets/img/photography/gai-jatra/gai-jatra-64.jpg",
-        "filename": "gai-jatra-64.jpg",
+        "src": "assets/img/photography/gai-jatra/gai-jatra-64-large.jpg",
+        "filename": "gai-jatra-64-large.jpg",
         "alt": "gai jatra 64",
-        "columns": 1
+        "columns": 2,
+        "size": "large"
       }
     ],
     "nepals-street": [
@@ -506,85 +588,99 @@
         "src": "assets/img/photography/nepals-street/sammy-073.jpg",
         "filename": "sammy-073.jpg",
         "alt": "sammy 073",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
-        "src": "assets/img/photography/nepals-street/sammy-122.jpg",
-        "filename": "sammy-122.jpg",
+        "src": "assets/img/photography/nepals-street/sammy-122-large.jpg",
+        "filename": "sammy-122-large.jpg",
         "alt": "sammy 122",
-        "columns": 1
+        "columns": 2,
+        "size": "large"
       },
       {
         "src": "assets/img/photography/nepals-street/sammy-123.jpg",
         "filename": "sammy-123.jpg",
         "alt": "sammy 123",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/nepals-street/sammy-124.jpg",
         "filename": "sammy-124.jpg",
         "alt": "sammy 124",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/nepals-street/sammy-126.jpg",
         "filename": "sammy-126.jpg",
         "alt": "sammy 126",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
-        "src": "assets/img/photography/nepals-street/sammy-127.jpg",
-        "filename": "sammy-127.jpg",
+        "src": "assets/img/photography/nepals-street/sammy-127-mid.jpg",
+        "filename": "sammy-127-mid.jpg",
         "alt": "sammy 127",
-        "columns": 1
+        "columns": 2,
+        "size": "mid"
       },
       {
-        "src": "assets/img/photography/nepals-street/sammy-136.jpg",
-        "filename": "sammy-136.jpg",
+        "src": "assets/img/photography/nepals-street/sammy-136-full.jpg",
+        "filename": "sammy-136-full.jpg",
         "alt": "sammy 136",
-        "columns": 1
+        "columns": 3,
+        "size": "full"
       },
       {
         "src": "assets/img/photography/nepals-street/sammy-137.jpg",
         "filename": "sammy-137.jpg",
         "alt": "sammy 137",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/nepals-street/sammy-139.jpg",
         "filename": "sammy-139.jpg",
         "alt": "sammy 139",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/nepals-street/sammy-155.jpg",
         "filename": "sammy-155.jpg",
         "alt": "sammy 155",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
-        "src": "assets/img/photography/nepals-street/sammy-156.jpg",
-        "filename": "sammy-156.jpg",
+        "src": "assets/img/photography/nepals-street/sammy-156-full.jpg",
+        "filename": "sammy-156-full.jpg",
         "alt": "sammy 156",
-        "columns": 1
+        "columns": 3,
+        "size": "full"
       },
       {
-        "src": "assets/img/photography/nepals-street/sammy-160.jpg",
-        "filename": "sammy-160.jpg",
+        "src": "assets/img/photography/nepals-street/sammy-160-full.jpg",
+        "filename": "sammy-160-full.jpg",
         "alt": "sammy 160",
-        "columns": 1
+        "columns": 3,
+        "size": "full"
       },
       {
         "src": "assets/img/photography/nepals-street/sammy-164.jpg",
         "filename": "sammy-164.jpg",
         "alt": "sammy 164",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
-        "src": "assets/img/photography/nepals-street/sammy-351.jpg",
-        "filename": "sammy-351.jpg",
+        "src": "assets/img/photography/nepals-street/sammy-351-large.jpg",
+        "filename": "sammy-351-large.jpg",
         "alt": "sammy 351",
-        "columns": 1
+        "columns": 2,
+        "size": "large"
       }
     ],
     "stills-from-an-unmade-film": [
@@ -592,165 +688,192 @@
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-01.jpg",
         "filename": "sequences-01.jpg",
         "alt": "sequences 01",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-02.jpg",
         "filename": "sequences-02.jpg",
         "alt": "sequences 02",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-03.jpg",
         "filename": "sequences-03.jpg",
         "alt": "sequences 03",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-04.jpg",
         "filename": "sequences-04.jpg",
         "alt": "sequences 04",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-05.jpg",
         "filename": "sequences-05.jpg",
         "alt": "sequences 05",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-06.jpg",
         "filename": "sequences-06.jpg",
         "alt": "sequences 06",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-07.jpg",
         "filename": "sequences-07.jpg",
         "alt": "sequences 07",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-08.jpg",
         "filename": "sequences-08.jpg",
         "alt": "sequences 08",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-09.jpg",
         "filename": "sequences-09.jpg",
         "alt": "sequences 09",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-10.jpg",
         "filename": "sequences-10.jpg",
         "alt": "sequences 10",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-11.jpg",
         "filename": "sequences-11.jpg",
         "alt": "sequences 11",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/stills-from-an-unmade-film/sequences-12.jpg",
         "filename": "sequences-12.jpg",
         "alt": "sequences 12",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       }
     ],
     "swoyambhu": [
       {
-        "src": "assets/img/photography/swoyambhu/sammy-112.jpg",
-        "filename": "sammy-112.jpg",
+        "src": "assets/img/photography/swoyambhu/sammy-112-full.jpg",
+        "filename": "sammy-112-full.jpg",
         "alt": "sammy 112",
-        "columns": 1
+        "columns": 3,
+        "size": "full"
       },
       {
-        "src": "assets/img/photography/swoyambhu/sammy-114.jpg",
-        "filename": "sammy-114.jpg",
+        "src": "assets/img/photography/swoyambhu/sammy-114-large.jpg",
+        "filename": "sammy-114-large.jpg",
         "alt": "sammy 114",
-        "columns": 1
+        "columns": 2,
+        "size": "large"
       },
       {
         "src": "assets/img/photography/swoyambhu/sammy-189.jpg",
         "filename": "sammy-189.jpg",
         "alt": "sammy 189",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/swoyambhu/sammy-192.jpg",
         "filename": "sammy-192.jpg",
         "alt": "sammy 192",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/swoyambhu/sammy-193.jpg",
         "filename": "sammy-193.jpg",
         "alt": "sammy 193",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
-        "src": "assets/img/photography/swoyambhu/sammy-194.jpg",
-        "filename": "sammy-194.jpg",
+        "src": "assets/img/photography/swoyambhu/sammy-194-large.jpg",
+        "filename": "sammy-194-large.jpg",
         "alt": "sammy 194",
-        "columns": 1
+        "columns": 2,
+        "size": "large"
       },
       {
         "src": "assets/img/photography/swoyambhu/sammy-197.jpg",
         "filename": "sammy-197.jpg",
         "alt": "sammy 197",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/swoyambhu/sammy-198.jpg",
         "filename": "sammy-198.jpg",
         "alt": "sammy 198",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/swoyambhu/sammy-335.jpg",
         "filename": "sammy-335.jpg",
         "alt": "sammy 335",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/swoyambhu/sammy-350.jpg",
         "filename": "sammy-350.jpg",
         "alt": "sammy 350",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
-        "src": "assets/img/photography/swoyambhu/sammy-352.jpg",
-        "filename": "sammy-352.jpg",
+        "src": "assets/img/photography/swoyambhu/sammy-352-full.jpg",
+        "filename": "sammy-352-full.jpg",
         "alt": "sammy 352",
-        "columns": 1
+        "columns": 3,
+        "size": "full"
       },
       {
         "src": "assets/img/photography/swoyambhu/sammy-353.jpg",
         "filename": "sammy-353.jpg",
         "alt": "sammy 353",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/swoyambhu/sammy-354.jpg",
         "filename": "sammy-354.jpg",
         "alt": "sammy 354",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
-        "src": "assets/img/photography/swoyambhu/sammy-359.jpg",
-        "filename": "sammy-359.jpg",
+        "src": "assets/img/photography/swoyambhu/sammy-359-full.jpg",
+        "filename": "sammy-359-full.jpg",
         "alt": "sammy 359",
-        "columns": 1
+        "columns": 3,
+        "size": "full"
       },
       {
         "src": "assets/img/photography/swoyambhu/sammy-361.jpg",
         "filename": "sammy-361.jpg",
         "alt": "sammy 361",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       }
     ],
     "x-mountains": [
@@ -758,193 +881,225 @@
         "src": "assets/img/photography/x-mountains/00-white (1).jpg",
         "filename": "00-white (1).jpg",
         "alt": "00 white (1)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/00-white (2).jpg",
         "filename": "00-white (2).jpg",
         "alt": "00 white (2)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/00-white (3).jpg",
         "filename": "00-white (3).jpg",
         "alt": "00 white (3)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/00-white (4).jpg",
         "filename": "00-white (4).jpg",
         "alt": "00 white (4)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/00-white (5).jpg",
         "filename": "00-white (5).jpg",
         "alt": "00 white (5)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/01-blue (1).jpg",
         "filename": "01-blue (1).jpg",
         "alt": "01 blue (1)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/01-blue (2).jpg",
         "filename": "01-blue (2).jpg",
         "alt": "01 blue (2)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/01-blue (3).jpg",
         "filename": "01-blue (3).jpg",
         "alt": "01 blue (3)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/01-blue (4).jpg",
         "filename": "01-blue (4).jpg",
         "alt": "01 blue (4)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/01-blue (5).jpg",
         "filename": "01-blue (5).jpg",
         "alt": "01 blue (5)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/01-blue (6).jpg",
         "filename": "01-blue (6).jpg",
         "alt": "01 blue (6)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/01-blue (7).jpg",
         "filename": "01-blue (7).jpg",
         "alt": "01 blue (7)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/01-blue (8).jpg",
         "filename": "01-blue (8).jpg",
         "alt": "01 blue (8)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/02-browns (1).jpg",
         "filename": "02-browns (1).jpg",
         "alt": "02 browns (1)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/02-browns (2).jpg",
         "filename": "02-browns (2).jpg",
         "alt": "02 browns (2)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/02-browns (3).jpg",
         "filename": "02-browns (3).jpg",
         "alt": "02 browns (3)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/02-browns (4).jpg",
         "filename": "02-browns (4).jpg",
         "alt": "02 browns (4)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/02-browns (5).jpg",
         "filename": "02-browns (5).jpg",
         "alt": "02 browns (5)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/02-browns (6).jpg",
         "filename": "02-browns (6).jpg",
         "alt": "02 browns (6)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (2).jpg",
         "filename": "03-bw (2).jpg",
         "alt": "03 bw (2)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (3).jpg",
         "filename": "03-bw (3).jpg",
         "alt": "03 bw (3)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (4).jpg",
         "filename": "03-bw (4).jpg",
         "alt": "03 bw (4)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (5).jpg",
         "filename": "03-bw (5).jpg",
         "alt": "03 bw (5)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (6).jpg",
         "filename": "03-bw (6).jpg",
         "alt": "03 bw (6)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (7).jpg",
         "filename": "03-bw (7).jpg",
         "alt": "03 bw (7)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (8).jpg",
         "filename": "03-bw (8).jpg",
         "alt": "03 bw (8)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (9).jpg",
         "filename": "03-bw (9).jpg",
         "alt": "03 bw (9)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (10).jpg",
         "filename": "03-bw (10).jpg",
         "alt": "03 bw (10)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (11).jpg",
         "filename": "03-bw (11).jpg",
         "alt": "03 bw (11)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (12).jpg",
         "filename": "03-bw (12).jpg",
         "alt": "03 bw (12)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (13).jpg",
         "filename": "03-bw (13).jpg",
         "alt": "03 bw (13)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-mountains/03-bw (14).jpg",
         "filename": "03-bw (14).jpg",
         "alt": "03 bw (14)",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       }
     ],
     "x-samyak": [
@@ -952,85 +1107,99 @@
         "src": "assets/img/photography/x-samyak/sammy-01.jpg",
         "filename": "sammy-01.jpg",
         "alt": "sammy 01",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-02.jpg",
         "filename": "sammy-02.jpg",
         "alt": "sammy 02",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-03.jpg",
         "filename": "sammy-03.jpg",
         "alt": "sammy 03",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-04.jpg",
         "filename": "sammy-04.jpg",
         "alt": "sammy 04",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-05.jpg",
         "filename": "sammy-05.jpg",
         "alt": "sammy 05",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-06.jpg",
         "filename": "sammy-06.jpg",
         "alt": "sammy 06",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-07.jpg",
         "filename": "sammy-07.jpg",
         "alt": "sammy 07",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-08.jpg",
         "filename": "sammy-08.jpg",
         "alt": "sammy 08",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-09.jpg",
         "filename": "sammy-09.jpg",
         "alt": "sammy 09",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-10.jpg",
         "filename": "sammy-10.jpg",
         "alt": "sammy 10",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-11.jpg",
         "filename": "sammy-11.jpg",
         "alt": "sammy 11",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-12.jpg",
         "filename": "sammy-12.jpg",
         "alt": "sammy 12",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-13.jpg",
         "filename": "sammy-13.jpg",
         "alt": "sammy 13",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-samyak/sammy-14.jpg",
         "filename": "sammy-14.jpg",
         "alt": "sammy 14",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       }
     ],
     "x-sungava": [
@@ -1038,67 +1207,78 @@
         "src": "assets/img/photography/x-sungava/sammy-336.jpg",
         "filename": "sammy-336.jpg",
         "alt": "sammy 336",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-sungava/sammy-337.jpg",
         "filename": "sammy-337.jpg",
         "alt": "sammy 337",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-sungava/sammy-338.jpg",
         "filename": "sammy-338.jpg",
         "alt": "sammy 338",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-sungava/sammy-339.jpg",
         "filename": "sammy-339.jpg",
         "alt": "sammy 339",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-sungava/sammy-340.jpg",
         "filename": "sammy-340.jpg",
         "alt": "sammy 340",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-sungava/sammy-341.jpg",
         "filename": "sammy-341.jpg",
         "alt": "sammy 341",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-sungava/sammy-342.jpg",
         "filename": "sammy-342.jpg",
         "alt": "sammy 342",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-sungava/sammy-343.jpg",
         "filename": "sammy-343.jpg",
         "alt": "sammy 343",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-sungava/sammy-344.jpg",
         "filename": "sammy-344.jpg",
         "alt": "sammy 344",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-sungava/sammy-345.jpg",
         "filename": "sammy-345.jpg",
         "alt": "sammy 345",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-sungava/sammy-346.jpg",
         "filename": "sammy-346.jpg",
         "alt": "sammy 346",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       }
     ],
     "x-trees": [
@@ -1106,73 +1286,85 @@
         "src": "assets/img/photography/x-trees/sammy-019.jpg",
         "filename": "sammy-019.jpg",
         "alt": "sammy 019",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-trees/sammy-039.jpg",
         "filename": "sammy-039.jpg",
         "alt": "sammy 039",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-trees/sammy-043.jpg",
         "filename": "sammy-043.jpg",
         "alt": "sammy 043",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-trees/sammy-053.jpg",
         "filename": "sammy-053.jpg",
         "alt": "sammy 053",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-trees/sammy-185.jpg",
         "filename": "sammy-185.jpg",
         "alt": "sammy 185",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-trees/sammy-209.jpg",
         "filename": "sammy-209.jpg",
         "alt": "sammy 209",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-trees/sammy-238.jpg",
         "filename": "sammy-238.jpg",
         "alt": "sammy 238",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-trees/sammy-240.jpg",
         "filename": "sammy-240.jpg",
         "alt": "sammy 240",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-trees/sammy-270.jpg",
         "filename": "sammy-270.jpg",
         "alt": "sammy 270",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-trees/sammy-296.jpg",
         "filename": "sammy-296.jpg",
         "alt": "sammy 296",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-trees/sammy-303.jpg",
         "filename": "sammy-303.jpg",
         "alt": "sammy 303",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       },
       {
         "src": "assets/img/photography/x-trees/sammy-306.jpg",
         "filename": "sammy-306.jpg",
         "alt": "sammy 306",
-        "columns": 1
+        "columns": 1,
+        "size": "normal"
       }
     ]
   }

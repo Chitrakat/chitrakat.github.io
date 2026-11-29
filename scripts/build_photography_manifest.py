@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PHOTO_ROOT = ROOT / "assets" / "img" / "photography"
 MANIFEST_PATH = ROOT / "assets" / "data" / "photography-images.json"
 IMAGE_SUFFIXES = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"}
-SIZE_SUFFIX = re.compile(r"(?:^|[-_])(large|full)$", re.IGNORECASE)
+SIZE_SUFFIX = re.compile(r"(?:^|[-_])(large|mid|full)$", re.IGNORECASE)
 NUMBER_PART = re.compile(r"(\d+)")
 
 
@@ -31,7 +31,7 @@ def image_details(path: Path) -> dict[str, Any]:
     """Describe an image using the filename's optional size marker."""
     marker = SIZE_SUFFIX.search(path.stem)
     marker_name = marker.group(1).lower() if marker else ""
-    columns = 3 if marker_name == "full" else 2 if marker_name == "large" else 1
+    columns = 3 if marker_name == "full" else 2 if marker_name in {"large", "mid"} else 1
 
     alt_stem = SIZE_SUFFIX.sub("", path.stem)
     alt = re.sub(r"[-_]+", " ", alt_stem).strip()
@@ -42,6 +42,7 @@ def image_details(path: Path) -> dict[str, Any]:
         "filename": path.name,
         "alt": alt,
         "columns": columns,
+        "size": marker_name or "normal",
     }
 
 

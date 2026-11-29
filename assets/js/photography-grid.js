@@ -61,6 +61,7 @@
       var fragment = document.createDocumentFragment();
       project.forEach(function (image) {
         var columns = Number(image.columns);
+        var size = image.size || 'normal';
         var img = document.createElement('img');
         img.src = root + '/' + encodePath(image.src);
         img.alt = getProjectTitle() + ' — ' + image.alt;
@@ -72,6 +73,9 @@
           img.classList.add('photo-grid-img--full');
         } else if (columns === 2) {
           img.classList.add('photo-grid-img--large');
+        }
+        if (size === 'mid') {
+          img.classList.add('photo-grid-img--mid');
         }
 
         fragment.appendChild(img);
