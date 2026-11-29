@@ -1,15 +1,31 @@
-@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Lilex:ital,wght@0,100..700;1,100..700&family=Outfit:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Hubot+Sans:ital,wght@0,200..900;1,200..900&family=Lexend:wght@100..900&family=Lilex:ital,wght@0,100..700;1,100..700&family=Outfit:wght@100..900&display=swap");
 
-@import url("./style.css");
 @import url("./site-header.css");
-@import url("./design.css");
 @import url("./project-page.css");
-@import url("./photography.css");
-@import url("./p5js1-design.css");
 @import url("./work-list-page.css");
 @import url("./about-page.css");
 @import url("./publication-page.css");
 @import url("./landing-page.css");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 80%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: #000000;
+  color: #ffffff;
+  font-family: "Hubot Sans", Arial, sans-serif;
+}
 
 .project-title,
 h1,
@@ -18,57 +34,7 @@ h3 {
   font-family: "Lexend", "Outfit", "Lilex", sans-serif;
 }
 
-/* Light theme overrides for project/detail pages */
-.back-link {
-  display: inline-block;
-  margin-bottom: 16px;
-  color: #ff004c;
-  text-decoration: none;
+.text-base {
   font-size: 1rem;
-  transition: color 0.15s ease;
-}
-
-.back-link:hover {
-  color: #d90041;
-}
-
-.project-nav {
-  background: #fff;
-}
-
-.project-container {
-  background: #fff;
-  color: #111;
-}
-
-.project-info-section h1,
-.project-info-section h2,
-.project-title,
-.project-description h3,
-.project-description h4,
-.project-gallery h3 {
-  color: #111 !important;
-}
-
-.project-info-section p,
-.project-description p {
-  color: #333;
-}
-
-.meta-table td {
-  color: #111;
-  border-bottom: 1px solid #ddd;
-}
-
-.meta-table td:first-child {
-  color: #555;
-}
-
-.image-item {
-  background: #ffffff;
-}
-
-/* Prevent any CSS from hiding the native mouse cursor */
-body {
-  cursor: auto !important;
+  line-height: 1.6;
 }

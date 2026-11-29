@@ -38,7 +38,7 @@
       return 'photography';
     }
 
-    if (pathname.endsWith('/motion.html')) {
+    if (pathname.endsWith('/motion.html') || pathname.indexOf('/p5js/') !== -1) {
       return 'motion';
     }
 
@@ -46,62 +46,11 @@
       return 'product-design';
     }
 
-    if (
-      pathname.endsWith('/image-making.html') ||
-      pathname.indexOf('/p5js/') !== -1 ||
-      pathname.endsWith('/p5js.html')
-    ) {
-      return 'image-making';
-    }
-
     if (pathname.endsWith('/poster.html')) {
       return 'poster';
     }
 
     return '';
-  }
-
-  function ensureProjectPagerStyles() {
-    if (document.getElementById('project-pager-styles')) {
-      return;
-    }
-
-    const style = document.createElement('style');
-    style.id = 'project-pager-styles';
-    style.textContent = [
-      '.project-pager {',
-      '  max-width: 1800px;',
-      '  margin: 40px auto 24px;',
-      '  padding: 0 20px;',
-      '}',
-      '.project-pager__inner {',
-      '  display: flex;',
-      '  justify-content: space-between;',
-      '  gap: 12px;',
-      '  border-top: 1px solid #ddd;',
-      '  padding-top: 14px;',
-      '}',
-      '.project-pager__link, .project-pager__disabled {',
-      '  font-size: 0.9rem;',
-      '  letter-spacing: 0.03em;',
-      '  text-transform: lowercase;',
-      '}',
-      '.project-pager__link {',
-      '  color: #777777;',
-      '  text-decoration: none;',
-      '}',
-      '.project-pager__link:hover, .project-pager__link:focus {',
-      '  color: #ff004c;',
-      '}',
-      '.project-pager__disabled {',
-      '  color: #b9b9b9;',
-      '}',
-      '@media (max-width: 700px) {',
-      '  .project-pager { padding: 0 12px; }',
-      '}'
-    ].join('');
-
-    document.head.appendChild(style);
   }
 
   function renderProjectPager() {
@@ -139,8 +88,6 @@
     function resolveHref(path) {
       return config.root + '/' + path;
     }
-
-    ensureProjectPagerStyles();
 
     const pager = document.createElement('nav');
     pager.className = 'project-pager';
@@ -182,7 +129,6 @@
       { slug: 'publications', href: root + '/design.html', label: 'publications' },
       { slug: 'photography', href: root + '/photography.html', label: 'photography' },
       { slug: 'motion', href: root + '/motion.html', label: 'creative coding' },
-      { slug: 'image-making', href: root + '/image-making.html', label: 'image making' },
     ];
 
     return links.map(function (link) {

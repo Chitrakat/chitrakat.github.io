@@ -1,23 +1,8 @@
-/* p5js2 homepage-inspired layout and image zoom preview */
-
 .p5js2-home-page {
   margin: 0;
   background: #ffffff;
   color: #111111;
   min-height: 100vh;
-}
-
-.p5js2-home-page .dropdown-menu {
-  border: 1px solid #ff004c;
-  background: #ffffff;
-}
-
-.p5js2-home-page .dropdown-item {
-  color: #111111;
-}
-
-.p5js2-home-page .dropdown-item:hover {
-  background: #f8f8f8;
 }
 
 .p5js2-home-page .p5js2-home-main {

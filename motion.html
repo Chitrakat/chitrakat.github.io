@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Creative Coding | Suyash Chitrakar</title>
-  <meta name="description" content="Creative coding and interactive identity work by Suyash Chitrakar, combining p5.js, publication systems, generative systems, and responsive visual behavior.">
+  <meta name="description" content="Creative coding, interactive identities, generative systems, and plotter studies by Suyash Chitrakar.">
   <link rel="canonical" href="https://chitrakat.github.io/motion.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chitrakat.github.io/motion.html">
@@ -27,19 +27,22 @@
         <a href="design.html">publications</a>
         <a href="photography.html">photography</a>
         <a href="motion.html" aria-current="page">creative coding</a>
-        <a href="image-making.html">image making</a>
       </nav>
       <div class="work-list-mobile-copy">
         <h1 class="work-list-title">Creative Coding</h1>
-        <p class="work-list-subtitle">Interactive visual experiments built with code.</p>
+        <p class="work-list-subtitle">Interactive identities, generative systems, and plotter work.</p>
       </div>
     </section>
     <div id="loading" class="loading-state">Loading projects...</div>
     <section id="motion-grid" class="work-list-rows">
       <noscript>
+        <a class="work-row" href="p5js/photographing-particles.html"><div class="work-row-meta"><h2 class="work-row-title">Photographing Particles</h2><p class="work-row-desc">A particle-based generative system where cursor movement captures moments in motion for the plotter.</p></div><div class="work-row-thumb"><img src="assets/img/gen-art/particles/1.jpg" alt="Photographing Particles generative artwork"></div></a>
+        <a class="work-row" href="p5js/interrupting-the-grid.html"><div class="work-row-meta"><h2 class="work-row-title">No Meaning Required</h2><p class="work-row-desc">Circles placed across a strict grid, driven by randomness without breaking the structure.</p></div><div class="work-row-thumb"><img src="assets/img/gen-art/circles/circle-grid-(0).png" alt="Generative circle grid artwork"></div></a>
+        <a class="work-row" href="p5js/senior-finals.html"><div class="work-row-meta"><h2 class="work-row-title">Senior Finals</h2><p class="work-row-desc">Plotter-driven generative compositions developed for a senior exhibition.</p></div><div class="work-row-thumb"><img src="assets/img/gen-art/senior-final/1267_001.png" alt="Senior Finals plotter artwork"></div></a>
+        <a class="work-row" href="p5js/x-journal-submissions-call.html"><div class="work-row-meta"><h2 class="work-row-title">X-Journal Submissions Call</h2><p class="work-row-desc">A live text-drawing system where letterforms stay unstable until the image is fixed in place.</p></div><div class="work-row-thumb"><img src="assets/img/submit2x/submit2x-(10).jpg" alt="X-Journal submissions call generative typography artwork"></div></a>
+        <a class="work-row" href="p5js/p5js3.html"><div class="work-row-meta"><h2 class="work-row-title">Interactive Identity for X-Journal II</h2><p class="work-row-desc">A second round of interactive identity studies extending the journal system into new visual logic.</p></div><div class="work-row-thumb"><img src="assets/img/p5x2/P5-HEADER.png" alt="Second interactive X-Journal identity artwork"></div></a>
         <a class="work-row" href="p5js/p5js1.html"><div class="work-row-meta"><h2 class="work-row-title">Interactive Identity for X-Journal I</h2><p class="work-row-desc">Interactive publication identity experiments built with p5.js and responsive visual behaviors.</p></div><div class="work-row-thumb"><img src="assets/img/p5x1/HEADER-(2).png" alt="Interactive X-Journal identity artwork"></div></a>
         <a class="work-row" href="p5js/p5js4.html"><div class="work-row-meta"><h2 class="work-row-title">Hierarchy</h2><p class="work-row-desc">A particle system built from three random words: triangle, bright, and tired.</p></div><div class="work-row-thumb"><img src="assets/img/p5class/P5U-DISRUPT-(1).png" alt="Hierarchy particle system artwork"></div></a>
-        <a class="work-row" href="p5js/p5js3.html"><div class="work-row-meta"><h2 class="work-row-title">Interactive Identity for X-Journal II</h2><p class="work-row-desc">A second round of interactive identity studies extending the journal system into new visual logic.</p></div><div class="work-row-thumb"><img src="assets/img/p5x2/P5-HEADER.png" alt="Second interactive X-Journal identity artwork"></div></a>
       </noscript>
     </section>
   </main>
@@ -50,6 +53,37 @@
 
   <script>
     const motionItems = [
+      {
+        href: 'p5js/photographing-particles.html',
+        title: 'Photographing Particles',
+        image: 'assets/img/gen-art/particles/1.jpg',
+        description: 'A particle-based generative system where cursor movement and clicks capture moments in motion, then made permanent by the plotter.'
+      },
+      {
+        href: 'p5js/interrupting-the-grid.html',
+        title: 'No Meaning Required',
+        image: 'assets/img/gen-art/circles/circle-grid-(0).png',
+        description: 'Circles placed across a strict grid, their position and size driven by randomness, but never enough to break the structure holding them.'
+      },
+      {
+        href: 'p5js/senior-finals.html',
+        title: 'Senior Finals',
+        image: 'assets/img/gen-art/senior-final/1267_001.png',
+        description: 'Plotter-driven generative compositions developed for a senior exhibition.'
+      },
+      {
+        href: 'p5js/x-journal-submissions-call.html',
+        title: 'X-Journal Submissions Call',
+        image: 'assets/img/submit2x/submit2x-(10).jpg',
+        description: 'A live text-drawing system built for X-Journal\'s liminal submissions call, where letterforms stay unstable until the image is finally fixed in place.'
+      },
+      {
+        href: 'p5js/p5js3.html',
+        title: 'Interactive Identity for X-Journal II',
+        image: 'assets/img/p5x2/P5-HEADER.png',
+        video: 'assets/video/p5js3-thumbnail.mp4',
+        description: 'A second round of interactive identity studies extending the journal system into new visual logic.'
+      },
       {
         href: 'p5js/p5js1.html',
         title: 'Interactive Identity for X-Journal I',
@@ -62,13 +96,6 @@
         title: 'Hierarchy',
         image: 'assets/img/p5class/P5U-DISRUPT-(1).png',
         description: 'A particle system built from three random words - triangle, bright, tired - about systems designed for you to never escape.'
-      },
-      {
-        href: 'p5js/p5js3.html',
-        title: 'Interactive Identity for X-Journal II',
-        image: 'assets/img/p5x2/P5-HEADER.png',
-        video: 'assets/video/p5js3-thumbnail.mp4',
-        description: 'A second round of interactive identity studies extending the journal system into new visual logic.'
       }
     ];
 

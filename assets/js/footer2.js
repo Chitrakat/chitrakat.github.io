@@ -1,8 +1,7 @@
-// Footer generative sketch — p5 instance mode, mounted to #footer-canvas
+//  generative sketch — p5 instance mode, mounted to #-canvas
 // so it doesn't conflict with the landing page hero (circles.js).
 
 new p5(function (p) {
-  const FOOTER_HEIGHT = 300;
   const BALL_COUNT = 100;
 
   let balls = [];
@@ -23,7 +22,7 @@ new p5(function (p) {
   }
 
   p.setup = function () {
-    let canvas = p.createCanvas(p.windowWidth, FOOTER_HEIGHT);
+    let canvas = p.createCanvas(p.windowWidth, 300);
     canvas.parent('footer-canvas');
     p.background(255);
     p.blendMode(p.HARD_LIGHT);
@@ -48,7 +47,7 @@ new p5(function (p) {
   };
 
   p.windowResized = function () {
-    p.resizeCanvas(p.windowWidth, FOOTER_HEIGHT);
+    p.resizeCanvas(p.windowWidth, 300);
     p.background(255);
     initBalls();
   };

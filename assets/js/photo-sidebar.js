@@ -6,7 +6,6 @@
       { slug: 'publications', href: root + '/design.html', label: 'publications' },
       { slug: 'photography', href: root + '/photography.html', label: 'photography' },
       { slug: 'motion', href: root + '/motion.html', label: 'creative coding' },
-      { slug: 'image-making', href: root + '/image-making.html', label: 'image making' },
     ];
   }
 
@@ -32,18 +31,11 @@
     if (pathname.endsWith('/photography.html') || pathname.indexOf('/photography/') !== -1) {
       return 'photography';
     }
-    if (pathname.endsWith('/motion.html')) {
+    if (pathname.endsWith('/motion.html') || pathname.indexOf('/p5js/') !== -1) {
       return 'motion';
     }
     if (pathname.endsWith('/product-design.html')) {
       return 'product-design';
-    }
-    if (
-      pathname.endsWith('/image-making.html') ||
-      pathname.indexOf('/p5js/') !== -1 ||
-      pathname.endsWith('/p5js.html')
-    ) {
-      return 'image-making';
     }
     if (pathname.endsWith('/poster.html')) {
       return 'poster';

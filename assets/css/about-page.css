@@ -11,25 +11,15 @@
 
 .about-page .about-portrait {
   display: block;
-  /* justify-content: center; */
-  /* margin: 0 0 14px; */
-  /* margin: auto; */
   width: 50%;
   height: auto;
   margin: 0 0 14px;
 }
 
-.about-page .about-title,
 .about-page .about-heading {
   margin: 0 0 14px;
   color: #111111;
   line-height: 1.05;
-}
-
-.about-page .about-title {    
-  font-size: clamp(1.15rem, 2vw, 1.6rem);
-  font-weight: 250;
-  letter-spacing: 0.02em;
 }
 
 .about-page .about-heading {

@@ -1,19 +1,15 @@
 (function () {
   'use strict';
 
-  var p5ProjectSequences = {
-    motion: [
-      { file: 'p5js1.html', title: 'Interactive Identity for X-Journal I' },
-      { file: 'p5js4.html', title: 'Hierarchy' },
-      { file: 'p5js3.html', title: 'Interactive Identity for X-Journal II' }
-    ],
-    'image-making': [
-      { file: 'interrupting-the-grid.html', title: 'No Meaning Required' },
-      { file: 'x-journal-submissions-call.html', title: 'X-Journal Submissions Call' },
-      { file: 'photographing-particles.html', title: 'Photographing Particles' },
-      { file: 'senior-finals.html', title: 'Senior Finals' }
-    ]
-  };
+  var creativeCodingSequence = [
+    { file: 'photographing-particles.html', title: 'Photographing Particles' },
+    { file: 'interrupting-the-grid.html', title: 'No Meaning Required' },
+    { file: 'senior-finals.html', title: 'Senior Finals' },
+    { file: 'x-journal-submissions-call.html', title: 'X-Journal Submissions Call' },
+    { file: 'p5js3.html', title: 'Interactive Identity for X-Journal II' },
+    { file: 'p5js1.html', title: 'Interactive Identity for X-Journal I' },
+    { file: 'p5js4.html', title: 'Hierarchy' }
+  ];
 
   function onReady(fn) {
     if (document.readyState === 'loading') {
@@ -40,18 +36,10 @@
   }
 
   function getSequenceForFile(currentFile) {
-    var groups = Object.keys(p5ProjectSequences);
-    for (var i = 0; i < groups.length; i += 1) {
-      var sequence = p5ProjectSequences[groups[i]];
-      var match = sequence.find(function (project) {
-        return project.file === currentFile;
-      });
-      if (match) {
-        return sequence;
-      }
-    }
-
-    return null;
+    var match = creativeCodingSequence.find(function (project) {
+      return project.file === currentFile;
+    });
+    return match ? creativeCodingSequence : null;
   }
 
   function renderProjectSequenceNav() {

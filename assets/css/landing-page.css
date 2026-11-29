@@ -1,5 +1,3 @@
-/* Landing Page Styles */
-
 body.landing-page {
   margin: 0;
   height: auto !important;
@@ -10,16 +8,10 @@ body.landing-page {
   color: #111;
 }
 
-body.landing-page .main-header {
-  display: none !important;
-  pointer-events: none;
-}
-
 body.landing-page #wrapper {
   width: 100%;
 }
 
-/* Page 1: Hero Canvas */
 body.landing-page #page1,
 body.landing-page #page2 {
   min-height: 100vh;
@@ -82,7 +74,6 @@ body.landing-page #page1::after {
   z-index: 1;
 }
 
-/* Left Sidebar */
 body.landing-page #fixed-left {
   position: fixed;
   top: 0;
@@ -151,7 +142,7 @@ body.landing-page #fixed-left .fl-bottom-nav {
 body.landing-page #fixed-left .fl-bottom-nav a {
   color: #111;
   text-decoration: none;
-  font-size: clamp(1.08rem, 1.35vw, 1.25rem);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
   line-height: 1.35;
 }
 
@@ -176,12 +167,10 @@ body.landing-page #fixed-left .fl-bottom-links {
   max-width: none;
 }
 
-/* Page 2: Works Grid */
 body.landing-page #page2 {
   position: relative;
   z-index: 2;
   background: #ffffff;
-  /* margin-top: 56px; */
 }
 
 body.landing-page #p2-scroll {
@@ -193,7 +182,6 @@ body.landing-page #p2-scroll {
   column-gap: 0.7rem;
   -webkit-column-fill: balance;
   column-fill: balance;
-  direction: ltr;
 }
 
 body.landing-page #p2-scroll .project-row {
@@ -212,9 +200,6 @@ body.landing-page .project-row {
   overflow: hidden;
   background: transparent;
   min-width: 0;
-  border: 0;
-  outline: 0;
-  box-shadow: none;
 }
 
 body.landing-page .project-thumb {
@@ -223,10 +208,14 @@ body.landing-page .project-thumb {
   background: transparent;
   overflow: hidden;
   min-width: 0;
+  contain: layout paint;
+}
+
+body.landing-page .project-row,
+body.landing-page .project-thumb {
   border: 0;
   outline: 0;
   box-shadow: none;
-  contain: layout paint;
 }
 
 body.landing-page .project-thumb img {
@@ -271,7 +260,6 @@ body.landing-page .project-row:focus-visible {
   box-shadow: none;
 }
 
-/* Controls */
 body.landing-page .arrow-btn {
   position: fixed;
   right: 14px;
@@ -316,9 +304,7 @@ body.landing-page #arrow-up {
 body.landing-page .arrow-label {
   font-size: 0.8rem;
   line-height: 1;
-  /* text-transform: uppercase; */
   text-align: center;
-  /* letter-spacing: 0.04em; */
 }
 
 body.landing-page #page1-tools {
@@ -434,10 +420,8 @@ body.landing-page .page1-tool-icon {
   }
 }
 
-/* Footer */
 body.landing-page #site-footer {
   position: relative;
-  /* margin-top: 0.4rem; */
   width: 100%;
   height: 300px;
   overflow: hidden;
@@ -481,12 +465,12 @@ body.landing-page .footer-overlay {
   position: absolute;
   margin-top: auto;
   inset: 0;
-  z-index: 4  ;
+  z-index: 4;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 2rem;
-  align-items: center;
-  padding: 2rem;
+  align-items: end;
+  padding: clamp(20px, 2vw, 32px);
   pointer-events: none;
   font-family: "Lexend", "Outfit", sans-serif;
   color: #111;
@@ -505,28 +489,27 @@ body.landing-page .footer-overlay a:hover {
 body.landing-page .footer-col {
   display: flex;
   border-radius: 15px;
-  /* background: #ffffff70; */
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: flex-end;
   gap: 0.3rem;
+}
+
+body.landing-page .footer-col--end {
+  align-items: flex-end;
 }
 
 body.landing-page .footer-col:first-child {
   font-size: clamp(1rem, 2vw, 3rem);
   font-weight: 600;
   line-height: 1.2;
-  /* color: #000000; */
-  /* mix-blend-mode: difference; */
-  justify-content: center;
+  justify-content: flex-end;
 }
 
 body.landing-page #bio-overlay,
 body.landing-page #poster-preview {
   display: none;
-  /* font-weight: 400; */
 }
 
-/* Responsive */
 @media (max-width: 980px) {
   body.landing-page .project-row {
     display: block;

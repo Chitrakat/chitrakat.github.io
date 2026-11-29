@@ -3,8 +3,6 @@
 // mouseX / mouseY are footer-canvas-local in instance mode.
 
 new p5(function (p) {
-  const FOOTER_HEIGHT = 300;
-//   const r = FOOTER_HEIGHT / 10;
   const r = 100;
   let angles = [];
   let anglesV = [];
@@ -24,7 +22,7 @@ new p5(function (p) {
   }
 
   p.setup = function () {
-    let canvas = p.createCanvas(p.windowWidth, FOOTER_HEIGHT);
+    let canvas = p.createCanvas(p.windowWidth, 300);
     canvas.parent('footer-canvas');
     p.frameRate(60);
     p.background(255);
@@ -53,7 +51,7 @@ new p5(function (p) {
   };
 
   p.windowResized = function () {
-    p.resizeCanvas(p.windowWidth, FOOTER_HEIGHT);
+    p.resizeCanvas(p.windowWidth, 300);
     initArrays();
   };
 }, 'footer-canvas');

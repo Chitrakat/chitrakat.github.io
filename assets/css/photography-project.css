@@ -1,11 +1,8 @@
-/* Photography project standalone page styles */
-
 body.photo-project-page {
-  background: #ffffff !important;
-  color: #111111 !important;
+  background: #ffffff;
+  color: #111111;
 }
 
-/* Layout: header (38px fixed) + sidebar | main content */
 .photo-project-layout {
   display: grid;
   grid-template-columns: 210px 1fr;
@@ -13,23 +10,20 @@ body.photo-project-page {
   margin-top: 38px;
 }
 
-/* ── Sidebar ─────────────────────────────────────────── */
 .photo-sidebar {
   border-right: 1px solid #ddd;
   padding: 44px 16px 40px;
   position: sticky;
   top: 38px;
   height: calc(100vh - 38px);
-  /* overflow-y: auto; */
   background: #ffffff;
 }
 
-/* ── Sidebar nav (mirrors .work-list-desktop-nav) ────── */
 .photo-sidebar-nav-link {
   display: block;
   color: #111111;
   text-decoration: none;
-  font-size: 1.05rem;
+  font-size: 1.25rem;
   line-height: 1.35;
   font-weight: 400;
   padding: 3px 0;
@@ -43,10 +37,9 @@ body.photo-project-page {
 .photo-sidebar-nav-link[aria-current="page"] {
   color: #ff004c;
   font-weight: 700;
-  font-size: 1.5rem;
+  font-size: 1.7rem;
 }
 
-/* Only rendered while photography is the active section */
 .photo-sidebar-subnav {
   display: flex;
   flex-direction: column;
@@ -59,7 +52,7 @@ body.photo-project-page {
   padding: 2px 0;
   color: #888888;
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 1rem;
   line-height: 1.6;
 }
 
@@ -73,9 +66,7 @@ body.photo-project-page {
   font-weight: 600;
 }
 
-/* ── Main content ────────────────────────────────────── */
 .photo-main {
-  /* padding: 45px 36px; */
   padding-left: 36px;
   padding-right: 36px;
   min-width: 0;
@@ -98,7 +89,6 @@ body.photo-project-page {
   color: #333333;
 }
 
-/* ── Image grid (simple grid) ───────────────────────── */
 body.photo-project-page .photo-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -110,8 +100,6 @@ body.photo-project-page .photo-grid {
 body.photo-project-page .photo-grid-img {
   width: 100%;
   display: block;
-  margin: 0;
-  /* rotate: 34; */
   margin: 0;
   cursor: zoom-in;
 }
@@ -169,7 +157,6 @@ body.photo-project-page .photo-grid--horizontal .photo-grid-img {
   scroll-snap-align: start;
 }
 
-/* ── Lightbox ────────────────────────────────────────── */
 .photo-lightbox {
   display: none;
   position: fixed;
@@ -254,7 +241,6 @@ body.photo-project-page .photo-grid--horizontal .photo-grid-img {
   background: #fff4f7;
 }
 
-/* ── Responsive ──────────────────────────────────────── */
 @media (max-width: 900px) {
   .photo-project-layout {
     grid-template-columns: 180px 1fr;
@@ -297,7 +283,7 @@ body.photo-project-page .photo-grid--horizontal .photo-grid-img {
   }
 
   .photo-scroll-top {
-    display: none !important;
+    display: none;
   }
 }
 
@@ -319,7 +305,6 @@ body.photo-project-page .photo-grid--horizontal .photo-grid-img {
   }
 }
 
-/* Touch devices: no zoom cursor on images */
 @media (hover: none) {
   .photo-grid-img { cursor: pointer; }
 }
