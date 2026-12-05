@@ -6,6 +6,7 @@
   var currentIndex = 0;
   var scrollTopButton = null;
   var scrollTopAnchor = null;
+  var lightboxRequestId = 0;
 
   function getLightbox() { return document.getElementById('photo-lightbox'); }
   function getLightboxImg() { return document.getElementById('photo-lightbox-img'); }
@@ -26,11 +27,57 @@
   }
 
   function showLoadError(grid, error) {
+    var progress = document.querySelector('.photo-loading-progress');
+    if (progress) {
+      progress.remove();
+    }
+
     var message = document.createElement('p');
     message.className = 'photo-grid-error';
     message.textContent = 'Unable to load photography images. Run the photo manifest script, then reload the page.';
     grid.replaceChildren(message);
     console.error('Photography grid failed to load.', error);
+  }
+
+  function createLoadingProgress(grid, total) {
+    var existing = document.querySelector('.photo-loading-progress');
+    if (existing) {
+      existing.remove();
+    }
+
+    var progress = document.createElement('div');
+    progress.className = 'photo-loading-progress';
+    progress.setAttribute('role', 'progressbar');
+    progress.setAttribute('aria-label', 'Loading photography images');
+    progress.setAttribute('aria-valuemin', '0');
+    progress.setAttribute('aria-valuemax', String(total));
+    progress.setAttribute('aria-valuenow', '0');
+
+    var fill = document.createElement('div');
+    fill.className = 'photo-loading-progress__fill';
+    progress.appendChild(fill);
+    grid.parentNode.insertBefore(progress, grid);
+
+    return {
+      complete: 0,
+      total: total,
+      increment: function () {
+        this.complete += 1;
+        var percent = this.total ? (this.complete / this.total) * 100 : 100;
+        fill.style.width = Math.min(percent, 100) + '%';
+        progress.setAttribute('aria-valuenow', String(Math.min(this.complete, this.total)));
+
+        if (this.complete >= this.total) {
+          progress.classList.add('is-complete');
+          window.setTimeout(function () {
+            progress.classList.add('is-hidden');
+          }, 250);
+          window.setTimeout(function () {
+            progress.remove();
+          }, 450);
+        }
+      }
+    };
   }
 
   async function loadManifestImages() {
@@ -58,16 +105,39 @@
         throw new Error('Project "' + projectName + '" is missing from the photography manifest.');
       }
 
+      var eagerCount = Math.min(project.length, 2);
+      var progress = eagerCount ? createLoadingProgress(grid, eagerCount) : null;
       var fragment = document.createDocumentFragment();
-      project.forEach(function (image) {
+      project.forEach(function (image, index) {
         var columns = Number(image.columns);
         var size = image.size || 'normal';
         var img = document.createElement('img');
-        img.src = root + '/' + encodePath(image.src);
         img.alt = getProjectTitle() + ' — ' + image.alt;
         img.className = 'photo-grid-img';
-        img.loading = 'lazy';
         img.decoding = 'async';
+        img.dataset.originalSrc = root + '/' + encodePath(image.src);
+        img.width = Number(image.width) || 0;
+        img.height = Number(image.height) || 0;
+
+        if (index < eagerCount) {
+          img.loading = 'eager';
+          var settled = false;
+          var markComplete = function (failed) {
+            if (settled) return;
+            settled = true;
+            progress.increment();
+            if (failed) {
+              this.classList.add('is-load-error');
+            }
+          };
+          img.addEventListener('load', function () { markComplete.call(this, false); }, { once: true });
+          img.addEventListener('error', function () { markComplete.call(this, true); }, { once: true });
+          if (index === 0) {
+            img.setAttribute('fetchpriority', 'high');
+          }
+        } else {
+          img.loading = 'lazy';
+        }
 
         if (columns === 3) {
           img.classList.add('photo-grid-img--full');
@@ -78,6 +148,7 @@
           img.classList.add('photo-grid-img--mid');
         }
 
+        img.src = root + '/' + encodePath(image.gridSrc || image.src);
         fragment.appendChild(img);
       });
 
@@ -96,23 +167,61 @@
     }
   }
 
-  function openLightbox(index) {
+  function preloadOriginal(index) {
+    if (!allImages.length) return;
+    var wrappedIndex = (index + allImages.length) % allImages.length;
+    var source = allImages[wrappedIndex].dataset.originalSrc;
+    if (!source) return;
+
+    var image = new Image();
+    image.decoding = 'async';
+    image.src = source;
+  }
+
+  function showLightboxImage(index) {
+    if (!allImages.length) return;
+
     currentIndex = index;
-    getLightboxImg().src = allImages[index].src;
-    getLightboxImg().alt = allImages[index].alt;
+    var selected = allImages[index];
+    var lightboxImage = getLightboxImg();
+    var requestId = ++lightboxRequestId;
+    lightboxImage.src = selected.currentSrc || selected.src;
+    lightboxImage.alt = selected.alt;
+
+    var originalSrc = selected.dataset.originalSrc;
+    if (originalSrc && originalSrc !== lightboxImage.src) {
+      var original = new Image();
+      original.decoding = 'async';
+      original.onload = function () {
+        if (
+          requestId !== lightboxRequestId ||
+          !getLightbox().classList.contains('open')
+        ) {
+          return;
+        }
+
+        lightboxImage.src = originalSrc;
+        preloadOriginal(index - 1);
+        preloadOriginal(index + 1);
+      };
+      original.src = originalSrc;
+    }
+  }
+
+  function openLightbox(index) {
+    showLightboxImage(index);
     getLightbox().classList.add('open');
   }
 
   function closeLightbox() {
+    lightboxRequestId += 1;
     getLightbox().classList.remove('open');
     getLightboxImg().src = '';
   }
 
   function navLightbox(dir) {
     if (allImages.length === 0) return;
-    currentIndex = (currentIndex + dir + allImages.length) % allImages.length;
-    getLightboxImg().src = allImages[currentIndex].src;
-    getLightboxImg().alt = allImages[currentIndex].alt;
+    showLightboxImage((currentIndex + dir + allImages.length) % allImages.length);
   }
 
   function ensureScrollTopButton() {

@@ -65,6 +65,20 @@ Images are sorted naturally by filename. A filename ending in `-large` or
 example `river-005-large.jpg` or `mountain-012-full.png`. Commit the updated
 `assets/data/photography-images.json` together with the image changes.
 
+Photography project pages use optimized grid images and keep the originals for
+the lightbox. Generate the active project derivatives before rebuilding the
+manifest:
+
+```bash
+python3 scripts/build_photography_manifest.py --generate-grid \
+  america gai-jatra swoyambhu nepals-street \
+  stills-from-an-unmade-film dream-seq
+```
+
+The generator uses macOS `sips` or ImageMagick when available. Optimized files
+are written under `assets/img/photography-grid/` and are referenced through the
+generated manifest.
+
 To verify that the manifest is current without changing it:
 
 ```bash

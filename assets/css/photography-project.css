@@ -86,6 +86,31 @@ body.photo-project-page {
   color: #333333;
 }
 
+.photo-loading-progress {
+  width: 100%;
+  height: 6px;
+  margin: -12px 0 14px;
+  overflow: hidden;
+  background: #e6e6e6;
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.photo-loading-progress__fill {
+  width: 0;
+  height: 100%;
+  background: #ff004c;
+  transition: width 180ms linear;
+}
+
+.photo-loading-progress.is-complete .photo-loading-progress__fill {
+  transition: width 80ms linear;
+}
+
+.photo-loading-progress.is-hidden {
+  opacity: 0;
+}
+
 body.photo-project-page .photo-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -96,9 +121,16 @@ body.photo-project-page .photo-grid {
 
 body.photo-project-page .photo-grid-img {
   width: 100%;
+  height: auto;
   display: block;
   margin: 0;
+  background: #efefef;
   cursor: zoom-in;
+}
+
+body.photo-project-page .photo-grid-img.is-load-error {
+  min-height: 96px;
+  border: 1px solid #ff004c;
 }
 
 body.photo-project-page .photo-grid-img--large {
@@ -305,4 +337,11 @@ body.photo-project-page .photo-grid--horizontal .photo-grid-img {
 
 @media (hover: none) {
   .photo-grid-img { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-loading-progress,
+  .photo-loading-progress__fill {
+    transition: none;
+  }
 }
