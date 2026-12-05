@@ -2,16 +2,16 @@
 // so it doesn't conflict with the landing page hero (circles.js).
 
 new p5(function (p) {
-  const BALL_COUNT = 100;
+  const BALL_COUNT = 50;
 
   let balls = [];
-  let maxSpeed = 1;
-  let maxSize = 150;
-  let bgOpacity = 9;
-  let ballOpacity = 2;
+  let maxSpeed = 2;
+  let maxSize = 300;
+  let bgOpacity = 2;
+  let ballOpacity = 7;
 
   function randomBall(x, y) {
-    return new Ball(x, y, p.random(-maxSpeed, maxSpeed), p.random(-maxSpeed, maxSpeed), maxSize);
+    return new Ball(x, y, p.random((-maxSpeed*2)%maxSpeed, (maxSpeed*2)%maxSpeed), p.random(-maxSpeed, maxSpeed), maxSize);
   }
 
   function initBalls() {
@@ -77,8 +77,10 @@ new p5(function (p) {
     show() {
       p.noStroke();
       p.rectMode(p.CENTER);
-      p.fill(255, p.random(64), p.random(129), ballOpacity);
-      p.square(this.x, this.y, this.rSize);
+      p.strokeWeight(60);
+      p.stroke(255, 10);
+      p.fill(p.random(100, 255), p.random(0, 64), p.random(0, 190), ballOpacity);
+      p.circle(this.x, this.y, this.rSize);
     }
   }
 }, 'footer-canvas');

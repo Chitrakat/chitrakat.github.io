@@ -5,17 +5,16 @@ body.photo-project-page {
 
 .photo-project-layout {
   display: grid;
-  grid-template-columns: 210px 1fr;
-  min-height: calc(100vh - 38px);
-  margin-top: 38px;
+  grid-template-columns: clamp(165px, calc(24vw - 2.2rem - 20px), 272px) minmax(0, 1fr);
+  gap: 2.2rem;
+  min-height: 100vh;
 }
 
 .photo-sidebar {
-  border-right: 1px solid #ddd;
-  padding: 44px 16px 40px;
+  padding: 88px 20px 40px;
   position: sticky;
-  top: 38px;
-  height: calc(100vh - 38px);
+  top: 0;
+  height: 100vh;
   background: #ffffff;
 }
 
@@ -23,7 +22,7 @@ body.photo-project-page {
   display: block;
   color: #111111;
   text-decoration: none;
-  font-size: 1.25rem;
+  font-size: var(--site-sidebar-link-size);
   line-height: 1.35;
   font-weight: 400;
   padding: 3px 0;
@@ -37,7 +36,6 @@ body.photo-project-page {
 .photo-sidebar-nav-link[aria-current="page"] {
   color: #ff004c;
   font-weight: 700;
-  font-size: 1.7rem;
 }
 
 .photo-sidebar-subnav {
@@ -52,7 +50,7 @@ body.photo-project-page {
   padding: 2px 0;
   color: #888888;
   text-decoration: none;
-  font-size: 1rem;
+  font-size: var(--site-sidebar-subnav-size);
   line-height: 1.6;
 }
 
@@ -67,8 +65,7 @@ body.photo-project-page {
 }
 
 .photo-main {
-  padding-left: 36px;
-  padding-right: 36px;
+  padding: 88px 20px 48px 0;
   min-width: 0;
 }
 
@@ -243,7 +240,8 @@ body.photo-project-page .photo-grid--horizontal .photo-grid-img {
 
 @media (max-width: 900px) {
   .photo-project-layout {
-    grid-template-columns: 180px 1fr;
+    grid-template-columns: clamp(165px, calc(24vw - 1.35rem - 20px), 272px) minmax(0, 1fr);
+    gap: 1.35rem;
   }
 
   body.photo-project-page .photo-grid {

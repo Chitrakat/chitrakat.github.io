@@ -27,6 +27,12 @@ body {
   font-family: "Hubot Sans", Arial, sans-serif;
 }
 
+:root {
+  --site-sidebar-label-size: clamp(1.08rem, 1.2vw, 1.2rem);
+  --site-sidebar-link-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  --site-sidebar-subnav-size: clamp(1.05rem, 1.25vw, 1.15rem);
+}
+
 .project-title,
 h1,
 h2,

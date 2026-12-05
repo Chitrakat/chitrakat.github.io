@@ -9,7 +9,17 @@ edited by Suyash Chitrakar
 
 const DISPLAY_HYDRA_DENSITY = 0.78; // 1.0 for normal, 2.0 for retina, 4.0 for super-retina
 
-const IS_MOBILE = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+const TOUCH_PRIMARY_QUERY = window.matchMedia('(hover: none) and (pointer: coarse)');
+
+function isTouchPrimary() {
+    return TOUCH_PRIMARY_QUERY.matches;
+}
+
+function syncLandingInputMode() {
+    document.body.classList.toggle('touch-primary', isTouchPrimary());
+}
+
+syncLandingInputMode();
 
 const DECOY_COUNT = 4;
 
@@ -51,7 +61,7 @@ P5.toggle(0) // hide p5
 
 src(s0)
 .add(src(o0).scale(0.07), 0.2) // controls the "glow", how intense reapet happens
-.modulateScale(noize(IS_MOBILE ? 2 : 1), IS_MOBILE ? 0.3 : 0.5, 1) 
+.modulateScale(noize(isTouchPrimary() ? 2 : 1), isTouchPrimary() ? 0.3 : 0.5, 1)
 .out()
 
 function applyHydraDisplayResolution() {
@@ -122,7 +132,7 @@ window.refreshCircleSketch = randomizeScene;
 function keyPressed() {
     if (event && (event.ctrlKey || event.metaKey || event.altKey)) return;
     if (key === '1') {
-        if (IS_MOBILE) return;
+        if (isTouchPrimary()) return;
         const btn = document.getElementById('drag-toggle-btn');
         if (btn) btn.click();
         return;
@@ -194,7 +204,7 @@ function draw() {
 
     // Moving texts
     let tx, ty;
-    let fontSize = IS_MOBILE ? height/6 : height/5;
+    let fontSize = isTouchPrimary() ? height/6 : height/5;
     tx = constrain(noise(100 + artFrame * 0.06) * width, 0, width);
     if (!window.movingObjs) {
         window.movingObjs = [
@@ -383,8 +393,7 @@ function updateWordSchedule(objs) {
         if (
             startedInHero &&
             !startedOnInteractiveControl &&
-            !IS_MOBILE &&
-            !window.mouseDraggedEnabled &&
+            !isTouchPrimary() &&
             e.button === 0
         ) {
             mouseRewindActive = true;
@@ -397,7 +406,7 @@ function updateWordSchedule(objs) {
         document.body.style.webkitUserSelect = '';
     });
     document.addEventListener('mousemove', (e) => {
-        if (!dragging || !window.mouseDraggedEnabled || IS_MOBILE) return;
+        if (!dragging || mouseRewindActive || !window.mouseDraggedEnabled || isTouchPrimary()) return;
         const hero = document.getElementById('page1');
         if (hero && hero.contains(e.target)) drawMouseTrail();
     });
@@ -408,6 +417,7 @@ function updateWordSchedule(objs) {
         if (dragging) e.preventDefault();
     });
 })();
+
 
 function drawMouseTrail() {
     const now = millis();
@@ -442,7 +452,7 @@ function drawMouseTrail() {
 }
 
 function mouseMoved() {
-    if (IS_MOBILE || !window.mouseMovedEnabled) return;
+    if (isTouchPrimary() || !window.mouseMovedEnabled) return;
     drawMouseTrail();
 }
 
@@ -451,7 +461,7 @@ function mouseReleased() {
 }
 
 function mouseDragged() {
-    if (IS_MOBILE || mouseRewindActive || !window.mouseDraggedEnabled) return;
+    if (isTouchPrimary() || mouseRewindActive || !window.mouseDraggedEnabled) return;
     drawMouseTrail();
 }
 
@@ -503,3 +513,134 @@ class movingObject{
         text(this.label, this.x, this.y);
     }
 }
+
+(function initLandingPageControls() {
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const up = document.getElementById('arrow-up');
+    const worksBtn = document.getElementById('selected-works-btn');
+    const refreshBtn = document.getElementById('refresh-btn');
+    const dragToggleBtn = document.getElementById('drag-toggle-btn');
+    const fixedLeft = document.getElementById('fixed-left');
+    const footer = document.getElementById('site-footer');
+    const pages = [page1, page2];
+    let touchStartY = null;
+    let manualPage2UnlockUntil = 0;
+    let scrollUpdateFrame = 0;
+
+    if (!page1 || !page2 || !up || !worksBtn || !refreshBtn || !dragToggleBtn) {
+        return;
+    }
+
+    function isManualPage2UnlockActive() {
+        return Date.now() < manualPage2UnlockUntil;
+    }
+
+    function currentPageIndex() {
+        const midY = window.scrollY + window.innerHeight / 2;
+        return midY >= page2.offsetTop ? 1 : 0;
+    }
+
+    function goTo(index) {
+        const target = pages[Math.max(0, Math.min(index, pages.length - 1))];
+        if (target) {
+            window.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+        }
+    }
+
+    function updateArrows() {
+        const index = currentPageIndex();
+        document.body.classList.toggle('page1-active', index === 0);
+        document.body.classList.toggle('page2-active', index >= 1);
+        up.style.display = index <= 0 ? 'none' : 'flex';
+        worksBtn.style.display = index >= 1 ? 'none' : 'flex';
+    }
+
+    function blockDownwardGestureIfNeeded(event) {
+        if (!isTouchPrimary() || currentPageIndex() !== 0 || isManualPage2UnlockActive()) {
+            return false;
+        }
+
+        event.preventDefault();
+        window.scrollTo({ top: page1.offsetTop, behavior: 'auto' });
+        return true;
+    }
+
+    function updateFixedLeftVisibility() {
+        if (!fixedLeft || !footer) return;
+
+        document.body.classList.toggle(
+            'footer-visible',
+            window.innerHeight + window.scrollY >= footer.offsetTop
+        );
+    }
+
+    function updateLandingState() {
+        scrollUpdateFrame = 0;
+        updateArrows();
+        updateFixedLeftVisibility();
+    }
+
+    function scheduleLandingStateUpdate() {
+        if (scrollUpdateFrame) {
+            return;
+        }
+        scrollUpdateFrame = window.requestAnimationFrame(updateLandingState);
+    }
+
+    refreshBtn.addEventListener('click', () => {
+        if (typeof window.refreshCircleSketch === 'function') {
+            window.refreshCircleSketch();
+        }
+    });
+
+    dragToggleBtn.addEventListener('click', () => {
+        window.mouseMovedEnabled = !window.mouseMovedEnabled;
+        window.mouseDraggedEnabled = window.mouseMovedEnabled;
+        dragToggleBtn.setAttribute('aria-pressed', String(window.mouseMovedEnabled));
+    });
+
+    up.addEventListener('click', () => goTo(0));
+    worksBtn.addEventListener('click', () => {
+        manualPage2UnlockUntil = Date.now() + 1600;
+        goTo(1);
+    });
+
+    window.addEventListener('wheel', (event) => {
+        if (event.deltaY > 0) {
+            blockDownwardGestureIfNeeded(event);
+        }
+    }, { passive: false });
+
+    window.addEventListener('touchstart', (event) => {
+        touchStartY = event.touches.length ? event.touches[0].clientY : null;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (event) => {
+        if (!event.touches.length || touchStartY === null) return;
+
+        const deltaY = event.touches[0].clientY - touchStartY;
+        if (deltaY < 0) {
+            blockDownwardGestureIfNeeded(event);
+        }
+    }, { passive: false });
+
+    window.addEventListener('touchend', () => {
+        touchStartY = null;
+    }, { passive: true });
+
+    window.addEventListener('scroll', scheduleLandingStateUpdate, { passive: true });
+    window.addEventListener('resize', scheduleLandingStateUpdate);
+
+    function handleInputModeChange() {
+        syncLandingInputMode();
+    }
+
+    if (typeof TOUCH_PRIMARY_QUERY.addEventListener === 'function') {
+        TOUCH_PRIMARY_QUERY.addEventListener('change', handleInputModeChange);
+    } else {
+        TOUCH_PRIMARY_QUERY.addListener(handleInputModeChange);
+    }
+
+    updateLandingState();
+})();
