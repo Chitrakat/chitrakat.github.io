@@ -1,7 +1,7 @@
 .project-navigation {
   width: calc(100% - 40px);
   max-width: 1800px;
-  margin: 12px auto 20px;
+  margin: 8px auto 12px;
   padding: 0;
 }
 
@@ -20,6 +20,7 @@
 
 .project-navigation__link {
   color: #777777;
+  font-family: "Lexend", "Outfit", "Lilex", sans-serif;
   font-size: 0.9rem;
   line-height: 1.35;
   text-decoration: none;

@@ -16,6 +16,27 @@
       return;
     }
 
+    if (body.classList.contains('fixed-intro')) {
+      var layout = document.querySelector('.gen-art-layout');
+      var intro = document.querySelector('.gen-art-intro');
+      var title = document.querySelector('.gen-art-title');
+      var gallery = document.querySelector('.gen-art-gallery');
+
+      if (layout && intro && title && gallery && !document.querySelector('.gen-art-content-column')) {
+        var content = document.createElement('div');
+        content.className = 'gen-art-content-column';
+
+        var titleBlock = document.createElement('section');
+        titleBlock.className = 'gen-art-title-block';
+        titleBlock.appendChild(title);
+        content.appendChild(titleBlock);
+
+        intro.classList.add('gen-art-sidebar');
+        gallery.insertAdjacentElement('beforebegin', content);
+        content.appendChild(gallery);
+      }
+    }
+
     var lightbox = document.getElementById('gen-lightbox');
     var lightboxImg = document.getElementById('gen-lightbox-img');
     var closeBtn = document.getElementById('gen-lightbox-close');

@@ -8,6 +8,31 @@
 @import url("./landing-page.css");
 @import url("./project-navigation.css");
 
+@media (max-width: 980px) {
+  .site-shell-header__right--mobile-nav {
+    display: flex !important;
+  }
+
+  .photo-sidebar {
+    display: none !important;
+  }
+
+  .photo-project-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .photo-main {
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .photo-project-title {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
 *,
 *::before,
 *::after {

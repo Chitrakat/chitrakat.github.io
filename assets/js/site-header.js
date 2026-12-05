@@ -99,6 +99,20 @@
 
     const previousProject = currentIndex > 0 ? sequence[currentIndex - 1] : null;
     const nextProject = currentIndex < sequence.length - 1 ? sequence[currentIndex + 1] : null;
+    const config = getConfig();
+
+    function resolveProjectHref(projectFile) {
+      if (pathname.indexOf('/photography/') !== -1) {
+        return config.root + '/photography/' + projectFile;
+      }
+      if (pathname.indexOf('/p5js/') !== -1) {
+        return config.root + '/p5js/' + projectFile;
+      }
+      if (pathname.indexOf('/design/') !== -1) {
+        return config.root + '/design/' + projectFile;
+      }
+      return projectFile;
+    }
 
     function escapeHtml(value) {
       return String(value)
@@ -116,10 +130,10 @@
     pager.innerHTML = [
       '<div class="project-navigation__inner">',
       previousProject
-        ? '<a class="project-navigation__link project-navigation__link--previous" href="' + escapeHtml(previousProject.file) + '">\u2190 ' + escapeHtml(previousProject.title) + '</a>'
+        ? '<a class="project-navigation__link project-navigation__link--previous" href="' + escapeHtml(resolveProjectHref(previousProject.file)) + '">\u2190 ' + escapeHtml(previousProject.title) + '</a>'
         : '<span class="project-navigation__slot" aria-hidden="true"></span>',
       nextProject
-        ? '<a class="project-navigation__link project-navigation__link--next" href="' + escapeHtml(nextProject.file) + '">' + escapeHtml(nextProject.title) + ' \u2192</a>'
+        ? '<a class="project-navigation__link project-navigation__link--next" href="' + escapeHtml(resolveProjectHref(nextProject.file)) + '">' + escapeHtml(nextProject.title) + ' \u2192</a>'
         : '<span class="project-navigation__slot" aria-hidden="true"></span>',
       '</div>'
     ].join('');
@@ -141,6 +155,18 @@
     ];
   }
 
+  function getPublicationProjects() {
+    return [
+      { href: 'design/vol55-2.html', label: 'Catch Magazine: VOL. 55 NO. 2' },
+      { href: 'design/vol56-1.html', label: 'Catch Magazine: VOL. 56 NO. 1' },
+      { href: 'design/vol56-2.html', label: 'Catch Magazine: VOL. 56 NO. 2' },
+      { href: 'design/vol57-2.html', label: 'Catch Magazine VOL. 57 NO.2' },
+      { href: 'design/x-journal.html', label: 'x journal' },
+      { href: 'design/vol57-double.html', label: 'Catch Magazine: VOL. 57 NO. 1 and NO. 2' },
+      { href: 'design/lines.html', label: 'Lines in The Shed, Ryan Tracy' }
+    ];
+  }
+
   function isCurrentPage(path) {
     const pathname = (window.location.pathname || '').toLowerCase();
     return pathname.endsWith('/' + path.toLowerCase());
@@ -159,18 +185,28 @@
       const current = link.slug === activeSection ? ' aria-current="page"' : '';
       const item = '<a href="' + link.href + '" class="dropdown-item"' + current + '>' + link.label + '</a>';
 
-      // Only photography has sub-projects, and only while it's the active section.
-      if (link.slug !== 'photography' || activeSection !== 'photography') {
-        return item;
+      // Show project sub-pages only while the matching section is active.
+      if (link.slug === 'photography' && activeSection === 'photography') {
+        const subItems = getPhotographyProjects().map(function (project) {
+          const projectHref = root + '/' + project.href;
+          const projectCurrent = isCurrentPage(project.href) ? ' aria-current="page"' : '';
+          return '<a href="' + projectHref + '" class="dropdown-item dropdown-subitem"' + projectCurrent + '>' + project.label + '</a>';
+        }).join('');
+
+        return item + subItems;
       }
 
-      const subItems = getPhotographyProjects().map(function (project) {
-        const projectHref = root + '/' + project.href;
-        const projectCurrent = isCurrentPage(project.href) ? ' aria-current="page"' : '';
-        return '<a href="' + projectHref + '" class="dropdown-item dropdown-subitem"' + projectCurrent + '>' + project.label + '</a>';
-      }).join('');
+      if (link.slug === 'publications' && activeSection === 'publications') {
+        const subItems = getPublicationProjects().map(function (project) {
+          const projectHref = root + '/' + project.href;
+          const projectCurrent = isCurrentPage(project.href) ? ' aria-current="page"' : '';
+          return '<a href="' + projectHref + '" class="dropdown-item dropdown-subitem"' + projectCurrent + '>' + project.label + '</a>';
+        }).join('');
 
-      return item + subItems;
+        return item + subItems;
+      }
+
+      return item;
     }).join('');
   }
 

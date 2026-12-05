@@ -12,7 +12,7 @@
     container.dataset.dragScrollBound = 'true';
 
     container.addEventListener('pointerdown', function (event) {
-      if (event.pointerType !== 'mouse' || event.button !== 0) {
+      if (event.pointerType === 'mouse' && event.button !== 0) {
         return;
       }
 
@@ -22,7 +22,14 @@
       startX = event.clientX;
       startScrollLeft = container.scrollLeft;
       container.classList.add('is-dragging');
-      container.setPointerCapture(event.pointerId);
+      container.style.scrollSnapType = 'none';
+      if (typeof container.setPointerCapture === 'function') {
+        try {
+          container.setPointerCapture(event.pointerId);
+        } catch (error) {
+          // Synthetic or canceled pointers may not support capture.
+        }
+      }
     });
 
     container.addEventListener('pointermove', function (event) {
@@ -34,7 +41,10 @@
       if (Math.abs(deltaX) > 3) {
         moved = true;
       }
-      container.scrollLeft = startScrollLeft - deltaX;
+      container.scrollTo({
+        left: startScrollLeft - deltaX,
+        behavior: 'auto'
+      });
     });
 
     function endDrag(event) {
@@ -44,6 +54,7 @@
 
       isDown = false;
       container.classList.remove('is-dragging');
+      container.style.removeProperty('scroll-snap-type');
       if (event && container.hasPointerCapture(event.pointerId)) {
         container.releasePointerCapture(event.pointerId);
       }
@@ -63,12 +74,13 @@
     }, true);
   }
 
-  function enableScrollProgress(container, fill) {
-    if (!container || !fill || container.dataset.scrollProgressBound === 'true') {
+  function enableScrollProgress(container, scrollbar, fill) {
+    if (!container || !scrollbar || !fill || scrollbar.dataset.scrollProgressBound === 'true') {
       return;
     }
 
-    container.dataset.scrollProgressBound = 'true';
+    scrollbar.dataset.scrollProgressBound = 'true';
+    var isRailDragging = false;
 
     function update() {
       const maxScroll = container.scrollWidth - container.clientWidth;
@@ -76,6 +88,56 @@
       fill.style.width = (Math.min(1, Math.max(0, progress)) * 100) + '%';
     }
 
+    function scrollFromRail(event) {
+      const rect = scrollbar.getBoundingClientRect();
+      const position = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+      const maxScroll = container.scrollWidth - container.clientWidth;
+      container.scrollTo({
+        left: position * maxScroll,
+        behavior: 'auto'
+      });
+    }
+
+    scrollbar.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'mouse' && event.button !== 0) {
+        return;
+      }
+
+      event.preventDefault();
+      isRailDragging = true;
+      scrollbar.classList.add('is-dragging');
+      container.style.scrollSnapType = 'none';
+      scrollFromRail(event);
+      if (typeof scrollbar.setPointerCapture === 'function') {
+        try {
+          scrollbar.setPointerCapture(event.pointerId);
+        } catch (error) {
+          // Synthetic or canceled pointers may not support capture.
+        }
+      }
+    });
+
+    scrollbar.addEventListener('pointermove', function (event) {
+      if (!isRailDragging) {
+        return;
+      }
+      scrollFromRail(event);
+    });
+
+    function endRailDrag(event) {
+      if (!isRailDragging) {
+        return;
+      }
+      isRailDragging = false;
+      scrollbar.classList.remove('is-dragging');
+      container.style.removeProperty('scroll-snap-type');
+      if (event && scrollbar.hasPointerCapture(event.pointerId)) {
+        scrollbar.releasePointerCapture(event.pointerId);
+      }
+    }
+
+    scrollbar.addEventListener('pointerup', endRailDrag);
+    scrollbar.addEventListener('pointercancel', endRailDrag);
     container.addEventListener('scroll', update);
     window.addEventListener('resize', update);
     update();
@@ -380,7 +442,11 @@
     ].join('');
 
     enableDragScroll(target.querySelector('.publication-gallery'));
-    enableScrollProgress(target.querySelector('.publication-gallery'), target.querySelector('.publication-gallery-scrollbar-fill'));
+    enableScrollProgress(
+      target.querySelector('.publication-gallery'),
+      target.querySelector('.publication-gallery-scrollbar'),
+      target.querySelector('.publication-gallery-scrollbar-fill')
+    );
   }
 
   if (document.readyState === 'loading') {
