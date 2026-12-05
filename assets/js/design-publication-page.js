@@ -254,7 +254,6 @@
     }
   };
 
-  const publicationSequence = ['vol55-2', 'vol56-1', 'vol56-2', 'vol57-2', 'x-journal', 'lines'];
   const publicationTitleByKey = {
     'vol57-2': 'Catch Magazine VOL. 57 NO.2',
     'vol55-2': 'Catch Magazine: VOL. 55 NO. 2',
@@ -280,38 +279,6 @@
 
     const safeUrl = escapeHtml(url);
     return '<a href="' + safeUrl + '" target="_blank" rel="noreferrer">link</a>';
-  }
-
-  function renderProjectSequenceNav(currentKey) {
-    const currentIndex = publicationSequence.indexOf(currentKey);
-    if (currentIndex === -1) {
-      return '';
-    }
-
-    const previousKey = currentIndex > 0 ? publicationSequence[currentIndex - 1] : null;
-    const nextKey = currentIndex < publicationSequence.length - 1 ? publicationSequence[currentIndex + 1] : null;
-
-    const previousProject = previousKey ? publicationData[previousKey] : null;
-    const nextProject = nextKey ? publicationData[nextKey] : null;
-
-    const previousHtml = previousProject
-      ? '<a class="project-sequence-link" href="' + escapeHtml(previousKey + '.html') + '">\u2190 Previous: ' + escapeHtml(previousProject.title) + '</a>'
-      : '';
-
-    const nextHtml = nextProject
-      ? '<a class="project-sequence-link" href="' + escapeHtml(nextKey + '.html') + '">Next: ' + escapeHtml(nextProject.title) + ' \u2192</a>'
-      : '';
-
-    return [
-      '<nav class="project-sequence-nav" aria-label="Project navigation">',
-      '  <div class="project-sequence-slot project-sequence-slot-prev' + (previousHtml ? '' : ' is-empty') + '">',
-      '    ' + previousHtml,
-      '  </div>',
-      '  <div class="project-sequence-slot project-sequence-slot-next' + (nextHtml ? '' : ' is-empty') + '">',
-      '    ' + nextHtml,
-      '  </div>',
-      '</nav>'
-    ].join('');
   }
 
   function normalizeImagePath(src) {
@@ -409,8 +376,7 @@
       '      <div class="publication-gallery-scrollbar"><div class="publication-gallery-scrollbar-fill"></div></div>',
       '    </div>',
       '  </div>',
-      '</section>',
-      renderProjectSequenceNav(key)
+      '</section>'
     ].join('');
 
     enableDragScroll(target.querySelector('.publication-gallery'));

@@ -1,19 +1,4 @@
 (function () {
-  function getHomeProjectOrder() {
-    return [
-      'design/lines.html',
-      'photography/america.html',
-      'p5js/senior-finals.html',
-      'design/vol56-1.html',
-      'p5js/interrupting-the-grid.html',
-      'p5js/photographing-particles.html',
-      'design/vol56-2.html',
-      'design/x-journal.html',
-      'p5js/p5js4.html',
-      'design/vol55-2.html'
-    ];
-  }
-
   function getConfig() {
     const body = document.body;
     const root = body.dataset.siteRoot || '.';
@@ -53,26 +38,8 @@
     return '';
   }
 
-  function renderProjectPager() {
-    const body = document.body;
-    if (
-      body &&
-      (body.classList.contains('gen-art-page') || body.classList.contains('design-publication-page'))
-    ) {
-      return;
-    }
-
-    if (document.querySelector('[data-project-pager-mounted]')) {
-      return;
-    }
-
-    const order = getHomeProjectOrder();
-    const pathname = window.location.pathname.toLowerCase();
-    const currentIndex = order.findIndex(function (path) {
-      return pathname.endsWith('/' + path.toLowerCase());
-    });
-
-    if (currentIndex === -1) {
+  function renderProjectNavigation() {
+    if (document.querySelector('[data-project-navigation-mounted]')) {
       return;
     }
 
@@ -81,30 +48,87 @@
       return;
     }
 
-    const config = getConfig();
-    const prevPath = currentIndex > 0 ? order[currentIndex - 1] : null;
-    const nextPath = currentIndex < order.length - 1 ? order[currentIndex + 1] : null;
+    const pathname = window.location.pathname.toLowerCase();
+    let sequence = null;
 
-    function resolveHref(path) {
-      return config.root + '/' + path;
+    if (pathname.indexOf('/photography/') !== -1) {
+      sequence = [
+        { file: 'america.html', title: 'Empty America' },
+        { file: 'stills-from-an-unmade-movie.html', title: 'Still from an unmade film' },
+        { file: 'gai-jatra.html', title: 'Gai Jatra' },
+        { file: 'nepals-street.html', title: "Nepal's Streets" },
+        { file: 'swoyambhu.html', title: 'Swayambhu' },
+        { file: 'dance-at-knox.html', title: 'Dance at Knox' },
+        { file: 'dream-sequence.html', title: 'Dream Sequence' },
+        { file: 'jazz-at-knox.html', title: 'Jazz at Knox' },
+        { file: 'portraits-of-graduation.html', title: 'Portraits of Graduation' },
+        { file: 'self-without-the-self.html', title: 'Self Without the Self' }
+      ];
+    } else if (pathname.indexOf('/p5js/') !== -1) {
+      sequence = [
+        { file: 'photographing-particles.html', title: 'Photographing Particles' },
+        { file: 'interrupting-the-grid.html', title: 'No Meaning Required' },
+        { file: 'senior-finals.html', title: 'Senior Finals' },
+        { file: 'x-journal-submissions-call.html', title: 'X-Journal Submissions Call' },
+        { file: 'p5js3.html', title: 'Interactive Identity for X-Journal II' },
+        { file: 'p5js1.html', title: 'Interactive Identity for X-Journal I' },
+        { file: 'p5js4.html', title: 'Hierarchy' },
+        { file: 'p5js2.html', title: 'Generative Designs' },
+        { file: 'app-design.html', title: 'App Design' },
+        { file: 'p5js5.html', title: 'p5.js Project 5' }
+      ];
+    } else if (pathname.indexOf('/design/') !== -1) {
+      sequence = [
+        { file: 'vol55-2.html', title: 'Catch Magazine: VOL. 55 NO. 2' },
+        { file: 'vol56-1.html', title: 'Catch Magazine: VOL. 56 NO. 1' },
+        { file: 'vol56-2.html', title: 'Catch Magazine: VOL. 56 NO. 2' },
+        { file: 'vol57-2.html', title: 'Catch Magazine VOL. 57 NO.2' },
+        { file: 'x-journal.html', title: 'x journal' },
+        { file: 'vol57-double.html', title: 'Catch Magazine: VOL. 57 NO. 1 and NO. 2' },
+        { file: 'lines.html', title: 'Lines in The Shed, Ryan Tracy' }
+      ];
+    }
+
+    if (!sequence) return;
+
+    const currentFile = pathname.slice(pathname.lastIndexOf('/') + 1);
+    const currentIndex = sequence.findIndex(function (project) {
+      return project.file === currentFile;
+    });
+    if (currentIndex === -1) return;
+
+    const previousProject = currentIndex > 0 ? sequence[currentIndex - 1] : null;
+    const nextProject = currentIndex < sequence.length - 1 ? sequence[currentIndex + 1] : null;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     const pager = document.createElement('nav');
-    pager.className = 'project-pager';
+    pager.className = 'project-navigation';
     pager.setAttribute('aria-label', 'Project navigation');
-    pager.setAttribute('data-project-pager-mounted', 'true');
+    pager.setAttribute('data-project-navigation-mounted', 'true');
     pager.innerHTML = [
-      '<div class="project-pager__inner">',
-      prevPath
-        ? '<a class="project-pager__link" href="' + resolveHref(prevPath) + '">\u2190 previous project</a>'
-        : '<span class="project-pager__disabled" aria-hidden="true">\u2190 previous project</span>',
-      nextPath
-        ? '<a class="project-pager__link" href="' + resolveHref(nextPath) + '">next project \u2192</a>'
-        : '<span class="project-pager__disabled" aria-hidden="true">next project \u2192</span>',
+      '<div class="project-navigation__inner">',
+      previousProject
+        ? '<a class="project-navigation__link project-navigation__link--previous" href="' + escapeHtml(previousProject.file) + '">\u2190 ' + escapeHtml(previousProject.title) + '</a>'
+        : '<span class="project-navigation__slot" aria-hidden="true"></span>',
+      nextProject
+        ? '<a class="project-navigation__link project-navigation__link--next" href="' + escapeHtml(nextProject.file) + '">' + escapeHtml(nextProject.title) + ' \u2192</a>'
+        : '<span class="project-navigation__slot" aria-hidden="true"></span>',
       '</div>'
     ].join('');
 
-    main.parentNode.insertBefore(pager, main.nextSibling);
+    const photographyLayout = document.body.classList.contains('photo-project-page')
+      ? main.closest('.photo-project-layout')
+      : null;
+    const anchor = photographyLayout || main;
+    anchor.parentNode.insertBefore(pager, anchor.nextSibling);
   }
 
   function getPhotographyProjects() {
@@ -171,7 +195,7 @@
 
     document.body.classList.add('has-site-header');
     document.body.insertBefore(header, document.body.firstChild);
-    renderProjectPager();
+    renderProjectNavigation();
   }
 
   if (document.readyState === 'loading') {

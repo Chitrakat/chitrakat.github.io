@@ -114,41 +114,6 @@
   --site-header-offset: 64px;
 }
 
-.project-pager {
-  max-width: 1800px;
-  margin: 40px auto 24px;
-  padding: 0 20px;
-}
-
-.project-pager__inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid #dddddd;
-}
-
-.project-pager__link,
-.project-pager__disabled {
-  font-size: 0.9rem;
-  letter-spacing: 0.03em;
-  text-transform: lowercase;
-}
-
-.project-pager__link {
-  color: #777777;
-  text-decoration: none;
-}
-
-.project-pager__link:hover,
-.project-pager__link:focus {
-  color: #ff004c;
-}
-
-.project-pager__disabled {
-  color: #b9b9b9;
-}
-
 @media (max-width: 700px) {
   .site-shell-header {
     padding: 10px 12px;
@@ -160,9 +125,5 @@
 
   .has-site-header {
     --site-header-offset: 56px;
-  }
-
-  .project-pager {
-    padding: 0 12px;
   }
 }
