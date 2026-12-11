@@ -31,6 +31,73 @@ const MOUSE_TRAIL_INTERVAL = 200;
 const TARGET_FRAME_MS = 1000 / 30;
 const REWIND_SPEED = -3;
 
+const CHROMATIC_VERTEX_SHADER = `
+    attribute vec2 aPosition;
+    varying vec2 vTexCoord;
+
+    void main() {
+        vTexCoord = aPosition * 0.5 + 0.5;
+        gl_Position = vec4(aPosition, 0.0, 1.0);
+    }
+`;
+
+const CHROMATIC_FRAGMENT_SHADER = `
+    #ifdef GL_ES
+    precision mediump float;
+    #endif
+
+    uniform sampler2D tInput;
+    uniform vec2 resolution;
+    uniform float max_distort;
+    uniform vec2 iMouse;
+
+    vec2 barrelDistortion(vec2 coord, float amt) {
+        vec2 cc = coord - iMouse;
+        float dist = dot(cc, cc);
+        return coord + cc * dist * amt;
+    }
+
+    float sat(float t) {
+        return clamp(t, 0.0, 1.0);
+    }
+
+    float linterp(float t) {
+        return sat(1.0 - abs(2.0 * t - 1.0));
+    }
+
+    float remap(float t, float a, float b) {
+        return sat((t - a) / (b - a));
+    }
+
+    vec4 spectrum_offset(float t) {
+        vec4 ret;
+        float lo = step(t, 0.5);
+        float hi = 1.0 - lo;
+        float w = linterp(remap(t, 1.0 / 6.0, 5.0 / 6.0));
+        ret = vec4(lo, 1.0, hi, 1.0) * vec4(1.0 - w, w, 1.0 - w, 1.0);
+        return pow(ret, vec4(1.0 / 2.2));
+    }
+
+    const int num_iter = 37;
+
+    void main() {
+        vec2 uv = gl_FragCoord.xy / resolution.xy;
+        uv.y = 1.0 - uv.y;
+        float reci_num_iter_f = 1.0 / float(num_iter);
+        vec4 sumcol = vec4(0.0);
+        vec4 sumw = vec4(0.0);
+
+        for (int i = 0; i < num_iter; ++i) {
+            float t = float(i) * reci_num_iter_f;
+            vec4 w = spectrum_offset(t);
+            sumw += w;
+            sumcol += w * texture2D(tInput, barrelDistortion(uv, 0.16 * max_distort * t));
+        }
+
+        gl_FragColor = sumcol / sumw;
+    }
+`;
+
 let libs = ['https://unpkg.com/hydra-synth', 'includes/libs/hydra-synth.js', 'https://cdn.jsdelivr.net/gh/ffd8/hy5@main/hy5.js', 'includes/libs/hy5.js']
 
 H.pixelDensity(DISPLAY_HYDRA_DENSITY) 
@@ -55,6 +122,7 @@ let artPlaybackSpeed = 1;
 let sceneColorA = 50;
 let sceneColorB = 0;
 let scenePulse = 0;
+let chromaticLayer = null;
 
 s0.initP5() // send p5 to hydra
 P5.toggle(0) // hide p5
@@ -63,6 +131,144 @@ src(s0)
 .add(src(o0).scale(0.07), 0.2) // controls the "glow", how intense reapet happens
 .modulateScale(noize(isTouchPrimary() ? 2 : 1), isTouchPrimary() ? 0.3 : 0.5, 1)
 .out()
+
+function compileChromaticShader(gl, type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        const message = gl.getShaderInfoLog(shader);
+        gl.deleteShader(shader);
+        throw new Error(`Chromatic aberration shader compilation failed: ${message}`);
+    }
+    return shader;
+}
+
+function createChromaticAberrationLayer() {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'chromatic-aberration-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.pointerEvents = 'none';
+    document.body.appendChild(canvas);
+
+    const gl = canvas.getContext('webgl', {
+        alpha: false,
+        antialias: true,
+        powerPreference: 'high-performance'
+    });
+
+    if (!gl) {
+        canvas.remove();
+        console.warn('Chromatic aberration shader skipped: WebGL is unavailable.');
+        return null;
+    }
+
+    let program;
+    try {
+        const vertexShader = compileChromaticShader(gl, gl.VERTEX_SHADER, CHROMATIC_VERTEX_SHADER);
+        const fragmentShader = compileChromaticShader(gl, gl.FRAGMENT_SHADER, CHROMATIC_FRAGMENT_SHADER);
+        program = gl.createProgram();
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+        gl.deleteShader(vertexShader);
+        gl.deleteShader(fragmentShader);
+
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            throw new Error(`Chromatic aberration shader linking failed: ${gl.getProgramInfoLog(program)}`);
+        }
+    } catch (error) {
+        console.error(error);
+        canvas.remove();
+        return null;
+    }
+
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+        gl.STATIC_DRAW
+    );
+
+    const texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+    gl.useProgram(program);
+    const positionLocation = gl.getAttribLocation(program, 'aPosition');
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+    const layer = {
+        canvas,
+        gl,
+        program,
+        texture,
+        resolutionLocation: gl.getUniformLocation(program, 'resolution'),
+        distortionLocation: gl.getUniformLocation(program, 'max_distort'),
+        mouseLocation: gl.getUniformLocation(program, 'iMouse'),
+        textureLocation: gl.getUniformLocation(program, 'tInput'),
+        source: null,
+        ready: false
+    };
+
+    gl.uniform1i(layer.textureLocation, 0);
+    canvas.style.visibility = 'hidden';
+    return layer;
+}
+
+function findHydraCanvas() {
+    if (typeof H !== 'undefined' && H.canvas instanceof HTMLCanvasElement) {
+        return H.canvas;
+    }
+
+    const canvases = [...document.querySelectorAll('body > canvas')];
+    return canvases
+        .filter((canvas) => canvas !== chromaticLayer?.canvas && canvas.width > 1 && canvas.height > 1)
+        .sort((a, b) => (b.width * b.height) - (a.width * a.height))[0] || null;
+}
+
+function renderChromaticAberration() {
+    if (!chromaticLayer) return;
+
+    const { canvas, gl } = chromaticLayer;
+    const source = chromaticLayer.source || findHydraCanvas();
+    if (!source) return;
+    chromaticLayer.source = source;
+
+    const displayDensity = Math.min(window.devicePixelRatio || 1, DISPLAY_HYDRA_DENSITY);
+    const targetWidth = Math.max(1, Math.round(windowWidth * displayDensity));
+    const targetHeight = Math.max(1, Math.round(windowHeight * displayDensity));
+    if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+        canvas.width = targetWidth;
+        canvas.height = targetHeight;
+        gl.viewport(0, 0, targetWidth, targetHeight);
+    }
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, chromaticLayer.texture);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+
+    gl.useProgram(chromaticLayer.program);
+    gl.uniform2f(chromaticLayer.resolutionLocation, targetWidth, targetHeight);
+    gl.uniform1f(chromaticLayer.distortionLocation, abs(sin(artFrame * 0.001)) * 10);
+    gl.uniform2f(
+        chromaticLayer.mouseLocation,
+        constrain(mouseX / Math.max(width, 1), 0, 1),
+        constrain(mouseY / Math.max(height, 1), 0, 1)
+    );
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+    if (!chromaticLayer.ready) {
+        chromaticLayer.ready = true;
+        canvas.style.visibility = 'visible';
+    }
+}
 
 function applyHydraDisplayResolution() {
     H.pixelDensity(DISPLAY_HYDRA_DENSITY);
@@ -78,6 +284,7 @@ function windowResized() {
     s0.initP5();
     P5.toggle(0);
     initSquares();
+    chromaticLayer = chromaticLayer || createChromaticAberrationLayer();
 }
 
 function randomizeScene() {
@@ -157,6 +364,7 @@ function setup() {
 
     randomizeScene();
     initSquares();
+    chromaticLayer = createChromaticAberrationLayer();
     // blendMode(HARD_LIGHT);
 }
 
@@ -246,6 +454,7 @@ function draw() {
         obj.display();
     }
     drawSquares(artFrame);
+    renderChromaticAberration();
 }
 
 class DecoyCircle {

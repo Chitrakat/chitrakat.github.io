@@ -9,7 +9,7 @@ let sqStroke;
 function initSquares() {
     const r = random(35, 65);
     sqWeight = random(0.7, 1.4);
-    sqSize = r * random(4, 7);
+    sqSize = r * random(4, 15);
     // sqStroke = color(random(255), random(50,100));
     // sqStroke = color(random(255));
     sqStroke = 255;
@@ -24,13 +24,14 @@ function initSquares() {
 
 function drawSquares(artFrame) {
     push();
-    translate(width / 5, height / 5);
+    translate(width / 5, height /   5);
     sqRot = lerp(sqRot, map(mouseX, 0, width, -0.12, 0.12), 0.04);
     rotate(sqRot);
     translate(mouseY, mouseY);
 
-    // noFill();
-    fill(0,7);
+    noFill();
+    // blendMode(ADD);
+    // fill(255,7);
     strokeWeight(sqWeight);
     stroke(sqStroke);
 
