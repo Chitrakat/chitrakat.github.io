@@ -79,6 +79,15 @@ The generator uses macOS `sips` or ImageMagick when available. Optimized files
 are written under `assets/img/photography-grid/` and are referenced through the
 generated manifest.
 
+GitHub Pages deploys all image files, including the lightbox originals. Keep
+the total published site below 1 GB by optimizing new photographs before
+committing them; large originals previously caused deployment to time out.
+For example, ImageMagick can recompress a full-resolution JPEG in place:
+
+```bash
+mogrify -interlace Plane -quality 78 path/to/photo.jpg
+```
+
 To verify that the manifest is current without changing it:
 
 ```bash
