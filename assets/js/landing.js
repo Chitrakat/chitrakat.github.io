@@ -430,7 +430,7 @@ function drawMouseTrail() {
     // stroke(random(30, 255));
     
     // stroke(255, 190);
-    stroke(0, 190);
+    stroke(255, 190);
     // strokeWeight(1);
     noFill();
 

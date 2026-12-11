@@ -1,9 +1,9 @@
 // Tangent-square sketch drawn on top of the hero canvas by landing.js
-const SQ_R = 10;
+// const SQ_R = 10;
 let sqAnglesV = [];
 let sqRot = 0;
-let sqWeight = 5;
-let sqSize = SQ_R ;
+let sqWeight = 10;
+let sqSize = 30 ;
 let sqStroke;
 
 function initSquares() {
@@ -24,13 +24,13 @@ function initSquares() {
 
 function drawSquares(artFrame) {
     push();
-    translate(width / 2, height / 2);
+    translate(width / 5, height / 5);
     sqRot = lerp(sqRot, map(mouseX, 0, width, -0.12, 0.12), 0.04);
     rotate(sqRot);
     translate(mouseY, mouseY);
 
     // noFill();
-    fill(255, 8);
+    fill(0,7);
     strokeWeight(sqWeight);
     stroke(sqStroke);
 
