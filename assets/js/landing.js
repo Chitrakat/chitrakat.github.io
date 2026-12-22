@@ -44,7 +44,6 @@ window.mouseMovedEnabled = false;
 
 let maxCircle, minCircle;
 let mouseCircleSize;
-let mouseCircleWaveAmount = 0.5;
 
 let randShade, randShade1, randShade2;
 let value = 100;
@@ -56,6 +55,7 @@ let sceneColorA = 50;
 let sceneColorB = 0;
 let scenePulse = 0;
 let chromaticLayer = null;
+let pointerCircle = null;
 
 s0.initP5() // send p5 to hydra
 P5.toggle(0) // hide p5
@@ -79,6 +79,8 @@ function windowResized() {
     s0.initP5();
     P5.toggle(0);
     initSquares();
+    pointerCircle = null;
+    decoys = null;
 }
 
 function randomizeScene() {
@@ -93,13 +95,13 @@ function randomizeScene() {
     randShade = random(10,100);
     randShade1 = random(50,100);
     randShade2 = random(30,100);
-    mouseCircleWaveAmount = random(0.3, 0.7);
     sceneColorA = random(50, 100);
     sceneColorB = random(randShade1);
     scenePulse = random(randShade);
 
     window.movingObjs = null;
     decoys = null;
+    pointerCircle = null;
     resetArtPlayback();
     clear();
     background(255);
@@ -185,12 +187,18 @@ function draw() {
         height / 3
     );
     
-    let mouseWavePhase = artFrame * 0.03;
-    let mouseWaveX = sin(mouseWavePhase) * mouseCircleSize * mouseCircleWaveAmount;
-    let mouseWaveY = cos(mouseWavePhase) * mouseCircleSize * mouseCircleWaveAmount;
+    if (!pointerCircle) {
+        pointerCircle = new FloatingPointerCircle();
+    }
 
-    fill(g, r, b, 30); 
-    circle(mouseX + mouseWaveY, mouseY + mouseWaveX, mouseCircleSize);
+    pointerCircle.update(
+        mouseX,
+        mouseY,
+        constrain(deltaTime / TARGET_FRAME_MS, 0.2, 2.5)
+    );
+
+    fill(g, r, b, 30);
+    circle(pointerCircle.x, pointerCircle.y, mouseCircleSize);
     // square(mouseX + mouseWaveX, mouseY + mouseWaveY, mouseCircleSize);
     // rect(mouseX + mouseWaveX, mouseY + mouseWaveY, mouseCircleSize);
     drawDecoyCircles(g, r, b);
@@ -253,10 +261,51 @@ function draw() {
         chromaticLayer.render({
             width,
             height,
-            distortion: abs(sin(artFrame * 0.001)) * 10,
+            distortion: -20 + abs(sin(artFrame * 0.003)) * 100,
             mouseX: constrain(mouseX / Math.max(width, 1), 0, 1),
             mouseY: constrain(mouseY / Math.max(height, 1), 0, 1)
         });
+    }
+}
+
+class FloatingPointerCircle {
+    constructor() {
+        this.x = width / 2;
+        this.y = height / 2;
+        this.vx = 0;
+        this.vy = 0;
+        this.seed = random(1000);
+    }
+
+    update(targetX, targetY, frameScale) {
+        const driftRadiusX = min(width * 0.22, 280);
+        const driftRadiusY = min(height * 0.22, 220);
+        const driftX = (noise(this.seed, artFrame * 0.0035) - 0.5) * 2 * driftRadiusX;
+        const driftY = (noise(this.seed + 100, artFrame * 0.0035) - 0.5) * 2 * driftRadiusY;
+        const desiredX = targetX + driftX;
+        const desiredY = targetY + driftY;
+        const wanderAngle = noise(this.seed + 200, artFrame * 0.006) * TWO_PI * 2;
+
+        this.vx += cos(wanderAngle) * 0.08 * frameScale;
+        this.vy += sin(wanderAngle) * 0.08 * frameScale;
+        this.vx += (desiredX - this.x) * 0.012 * frameScale;
+        this.vy += (desiredY - this.y) * 0.012 * frameScale;
+
+        const damping = pow(0.94, frameScale);
+        this.vx *= damping;
+        this.vy *= damping;
+        this.x += this.vx * frameScale;
+        this.y += this.vy * frameScale;
+
+        const edgePadding = mouseCircleSize * 0.35;
+        if (this.x < edgePadding || this.x > width - edgePadding) {
+            this.vx *= -0.7;
+            this.x = constrain(this.x, edgePadding, width - edgePadding);
+        }
+        if (this.y < edgePadding || this.y > height - edgePadding) {
+            this.vy *= -0.7;
+            this.y = constrain(this.y, edgePadding, height - edgePadding);
+        }
     }
 }
 
@@ -270,9 +319,13 @@ class DecoyCircle {
         this.dir = random() < 0.5 ? -1 : 1;
         this.size = random(0.3, 1.4);
         this.chaos = random(0.2, 0.7);
+        this.x = this.baseX * width;
+        this.y = this.baseY * height;
+        this.vx = random(-0.25, 0.25);
+        this.vy = random(-0.25, 0.25);
     }
 
-    positionAt(t) {
+    targetAt(t) {
         const baseX = this.baseX * width;
         const baseY = this.baseY * height;
         const orbit = min(width, height) * this.orbitScale;
@@ -316,8 +369,38 @@ class DecoyCircle {
         };
     }
 
+    update(t, frameScale) {
+        const target = this.targetAt(t);
+        const wanderAngle = noise(
+            this.seed + 400,
+            t * 0.006
+        ) * TWO_PI * 2;
+
+        this.vx += cos(wanderAngle) * 0.055 * frameScale;
+        this.vy += sin(wanderAngle) * 0.055 * frameScale;
+        this.vx += (target.x - this.x) * 0.018 * frameScale;
+        this.vy += (target.y - this.y) * 0.018 * frameScale;
+
+        const damping = pow(0.91, frameScale);
+        this.vx *= damping;
+        this.vy *= damping;
+        this.x += this.vx * frameScale;
+        this.y += this.vy * frameScale;
+
+        const edgePadding = mouseCircleSize * this.size * 0.25;
+        if (this.x < edgePadding || this.x > width - edgePadding) {
+            this.vx *= -0.72;
+            this.x = constrain(this.x, edgePadding, width - edgePadding);
+        }
+        if (this.y < edgePadding || this.y > height - edgePadding) {
+            this.vy *= -0.72;
+            this.y = constrain(this.y, edgePadding, height - edgePadding);
+        }
+    }
+
     display(index, g, r, b, t) {
-        const position = this.positionAt(t);
+        const frameScale = constrain(deltaTime / TARGET_FRAME_MS, 0.2, 2.5);
+        this.update(t, frameScale);
         const colorShift = noise(this.seed + 300, t * 0.02) * 30;
         fill(
             (index % 2 ? g : b) + colorShift,
@@ -326,14 +409,14 @@ class DecoyCircle {
             30
         );
         circle(
-            position.x,
-            position.y,
+            this.x,
+            this.y,
             mouseCircleSize * this.size * (0.6 + noise(this.seed, t * 0.02))
         );
     }
 }
 
-// Decoy circles react to the mouse without retaining physics state.
+// Decoy circles keep lightweight physics state and react to the mouse.
 let decoys = null;
 
 function makeDecoys() {
